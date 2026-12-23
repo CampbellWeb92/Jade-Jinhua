@@ -1298,3 +1298,11 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
 #adminModal #toneVolume{width:100%;min-height:32px;padding:0;margin:0;accent-color:#461665;cursor:pointer}
 #toneFeedback:empty{display:none}
 @media(max-width:390px){.tone-pick{grid-template-columns:1fr}}
+
+a.client-chat {color:#116846;text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere}
+#clientResults .client-entry {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.client-entry button {flex:1 1 145px;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer;overflow-wrap:anywhere;min-height:44px}
+.client-entry a {padding:10px 0}
+#pastClients:not([hidden]) {grid-column:1/-1;display:grid;max-height:170px;overflow:auto;border:1px solid #baabc6;border-radius:10px}
+#pastClients button {background:#faf7fc;color:#35154c;border:none;border-bottom:1px solid #e6dfec;padding:10px;text-align:left;overflow-wrap:anywhere}
+#pastClients button:is(:focus,:hover) {background:#ede4f5}

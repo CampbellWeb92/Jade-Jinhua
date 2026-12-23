@@ -86,7 +86,27 @@
         </div>
       </aside>
     </section>
- 
+    <section class="business-hours-bar">
+      <div class="business-title">
+        <span class="business-clock" aria-hidden="true"></span>
+        <div>
+          <h2>Business Hours</h2>
+          <p>Click a day above to view availability</p>
+        </div>
+      </div>
+      <div class="hours-item">
+<strong>Mon – Fri</strong>
+<span>09h00 – 19h00</span>
+      </div>
+      <div class="hours-item">
+        <strong>Saturday</strong>
+<span>Closed</span>
+      </div>
+      <div class="hours-item">
+        <strong>Sunday</strong>
+        <span>Closed</span>
+      </div>
+    </section>
     <div class="website-link">
       <a class="contact-button website-button" href="../index.html">
         <span class="globe-mark" aria-hidden="true">◎</span>
@@ -103,7 +123,6 @@
     </div>
     <p class="tagline">Relax <b>•</b> Reconnect <b>•</b> Recharge</p>
   </main>
-  
   <!-- Therapist login -->
   <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card login-card">
@@ -159,8 +178,9 @@
               </label>
 <label>Service<select id="bookingService"><option>Sensual Massage</option><option>GFE Session</option></select></label>
               <label>Start time<select id="bookingStart" required></select></label><output id="manualRate" aria-live="polite"></output><small id="manualHint"></small>
-              <label>Client name<input id="bookingClient" maxlength="120" type="text" placeholder="Optional"></label>
-              <label>Client phone<input id="bookingPhone" maxlength="60" type="tel" placeholder="Optional"></label>
+              <label>Client name<input id="bookingClient" autocomplete="off" aria-controls="pastClients" maxlength="120" type="text" placeholder="Optional"></label>
+              <div id="pastClients" role="group" aria-label="Returning clients" hidden></div>
+              <label>Client phone<input id="bookingPhone" autocomplete="off" maxlength="60" type="tel" placeholder="Optional"></label>
             </div>
             <label>Client notes (admin only)<textarea rows="3" maxlength="2000" id="manualNotes"></textarea></label>
             <button id="addBookingBtn" class="admin-primary full-button" type="submit">Add Confirmed Booking</button>

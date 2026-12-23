@@ -207,3 +207,21 @@ body {
     overflow-wrap: anywhere;
   }
 }
+
+/* Companion pages */
+body{background:radial-gradient(ellipse at 10% 8%,#2b153b,#0d0911 58%);min-height:100vh}
+.legal-header{padding:12px 6vw;background:#100b15}
+.legal-header img{width:84px}
+.legal-main{width:min(1120px,88vw);max-width:none;padding:clamp(44px,7vw,98px) 0;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,58fr);column-gap:6%;row-gap:25px;align-items:start;grid-template-rows:auto 1fr}
+.page-intro{text-align:left}
+.legal-main h1{font-size:clamp(3rem,5.1vw,5rem);font-weight:500;letter-spacing:-.035em;overflow-wrap:anywhere}
+.legal-main .intro{font-size:.97rem;margin:0}
+.legal-main .legal-card{grid-column:2;grid-row:1/3;border:none;border-left:1px solid var(--line);border-radius:0;padding:4px 0 4px 7%;box-shadow:none;background:none}
+.legal-card h2{font-size:clamp(1.85rem,3vw,2.25rem);font-weight:500;color:#e5e3ea}
+.legal-main .back{justify-self:start;margin:0}
+.legal-footer{border-top:1px solid var(--line)}
+@media(max-width:780px){
+ .legal-main{display:flex;flex-direction:column;align-items:stretch}
+ .legal-main .legal-card{padding:26px 0 0;border:0;border-top:1px solid var(--line)}
+ .legal-main .back{align-self:start}
+}

@@ -482,7 +482,7 @@ function selectedDayAppointments() { return appointments.filter(a=>a.day===admin
 function appointmentCard(a, includeActions=true) {
   const div=document.createElement('article'); div.className=`appointment-card status-${a.status}`; div.dataset.appointmentId=String(a.id||'');
   const end=String(a.end_time).slice(0,5), blocked=String(a.blocked_until_time).slice(0,5), start=String(a.start_time).slice(0,5);
-  div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name?`<small>${escapeHtml(a.client_name)}${a.client_phone?` · ${escapeHtml(a.client_phone)}`:''}</small>`:''}${a.client_notes?`<small>${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
+  div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name||a.client_phone?`<small>${contactMarkup(a)}</small>`:''}${a.client_notes?`<small>${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
   if(includeActions){const row=document.createElement('div');row.className='appointment-actions';if(a.kind==='booking')row.appendChild(actionButton('Client history & notes',()=>openClient(a)));if(a.status==='pending'){row.append(actionButton('Confirm',()=>confirmAppointment(a)),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}else if(a.status==='confirmed'){row.append(actionButton('Complete',()=>updateAppointmentStatus(a.id,'completed')),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}if(a.kind==='booking')row.appendChild(deleteControl(a));div.appendChild(row);}return div;
 }
 function actionButton(text,fn){const b=document.createElement('button');b.type='button';b.className='admin-outline small-action';b.textContent=text;b.onclick=fn;return b;}
@@ -636,7 +636,7 @@ $('manualForm').onsubmit=async e=>{
   try{
     const {error}=await db.from('appointments').insert(row);
     if(error){status.textContent=error.code==='23P01'?'That time is already booked. Choose another time.':'Could not save this booking. Check your connection and try again.';return}
-    saved=true;
+    saved=true;clearMatch();
     $('bookingStart').value=$('bookingClient').value=$('bookingPhone').value=$('manualNotes').value='';
     status.textContent='Confirmed for '+prettyDate(day)+' at '+formatSlot(start)+'.';
     await loadPublicData();
@@ -764,6 +764,77 @@ $('passwordForm').onsubmit=async e=>{
 $("publicDuration").onchange=e=>{publicDuration=Number(e.target.value);renderPublic()};
 
 let selectedClient=null, noteTarget=null;
+function chatNumber(value){
+  const raw=String(value||'').trim();
+  if(!/^[+]?[\d\s().-]+$/.test(raw))return '';
+  let digits=raw.replace(/\D/g,'').replace(/^00/,'');
+  if(/^0\d{9}$/.test(digits))digits='27'+digits.slice(1);
+  else if(/^[6-8]\d{8}$/.test(digits)&&!/^\+|^00/.test(raw))digits='27'+digits;
+  digits=digits.replace(/^270(?=\d{9}$)/,'27');
+  if(digits.startsWith('27')&&digits.length!==11)return '';
+  return /^[1-9]\d{7,14}$/.test(digits)?digits:'';
+}
+function chatLink(value){
+  const digits=chatNumber(value), label=escapeHtml(value||'');
+  return digits?`<a class="client-chat" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${label}">${label} ↗</a>`:label;
+}
+function contactMarkup(a){
+  return [escapeHtml(a.client_name||''),chatLink(a.client_phone)].filter(Boolean).join(' · ')||'Unnamed client';
+}
+const pastClients=$('pastClients'), clientInput=$('bookingClient'), phoneInput=$('bookingPhone');
+let filledPhone=false;
+function hideMatches(){
+  pastClients.hidden=true;
+  pastClients.replaceChildren();
+}
+function clearMatch(){
+  filledPhone=false;
+  hideMatches();
+}
+function suggestClients(){
+  hideMatches();
+  const query=clientInput.value.trim().toLowerCase();
+  if(!reportReady||!query||!$('manualDialog').open)return;
+  const seen=new Set();
+  for(let i=appointments.length-1;i>=0;i--){
+    const a=appointments[i], name=(a.client_name||'').trim(), number=chatNumber(a.client_phone);
+    if(a.kind!=='booking'||!number||!name.toLowerCase().includes(query))continue;
+    const key=name.toLowerCase()+'|'+number;
+    if(seen.has(key))continue;
+    seen.add(key);
+    const option=actionButton(clientLabel(a),()=>{
+      clientInput.value=name;
+      phoneInput.value=a.client_phone.trim();
+      filledPhone=true;
+      hideMatches();
+      phoneInput.focus();
+    });
+    option.className='contact-option';
+    pastClients.append(option);
+    if(seen.size===10)break;
+  }
+  pastClients.hidden=!seen.size;
+}
+clientInput.addEventListener('input',()=>{
+  if(filledPhone)phoneInput.value='';
+  filledPhone=false;
+  suggestClients();
+});
+phoneInput.addEventListener('input',clearMatch);
+$('manualForm').addEventListener('reset',clearMatch);
+$('manualDialog').addEventListener('close',clearMatch);
+$('manualForm').addEventListener('keydown',e=>{
+  if(pastClients.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();hideMatches();clientInput.focus();return}
+  if(e.target!==clientInput&&!pastClients.contains(e.target))return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const next=e.target===clientInput?pastClients.firstElementChild:
+      e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;
+    (next||clientInput).focus();
+  }
+});
+
 function phoneDigits(value){
   return String(value||'').replace(/\D/g,'').replace(/^00/,'').replace(/^270?(?=\d{9}$)/,'0');
 }
@@ -811,9 +882,11 @@ function renderClients(){
     for(const [key,rows] of groups){
       if(!rows.some(a=>clientLabel(a).toLowerCase().includes(query)||(digits&&phoneDigits(a.client_phone).includes(digits))))continue;
       const button=actionButton('',()=>{selectedClient=key;renderClients();$('clientPanel').scrollIntoView({block:'start'})});
-      button.className='client-entry';
-      button.innerHTML='<strong>'+escapeHtml(clientLabel(rows[0]))+'</strong><small>'+rows.length+' booking'+(rows.length===1?'':'s')+' · '+prettyDate(rows[0].day)+' · '+rows.filter(a=>a.client_notes).length+' with notes</small>';
-      root.appendChild(button);count++;
+      const entry=document.createElement('div');entry.className='client-entry';
+      button.innerHTML='<strong>'+escapeHtml(rows[0].client_name||'Client history')+'</strong><small>'+rows.length+' booking'+(rows.length===1?'':'s')+' · '+prettyDate(rows[0].day)+' · '+rows.filter(a=>a.client_notes).length+' with notes</small>';
+      entry.append(button);
+      entry.insertAdjacentHTML('beforeend',chatLink(rows[0].client_phone));
+      root.append(entry);count++;
     }
     if(!count)root.textContent=query?'No matching clients.':'No bookings yet.';
     return;
@@ -821,10 +894,10 @@ function renderClients(){
   root.appendChild(actionButton('← Back to clients',()=>{selectedClient=null;renderClients()}));
   for(const a of groups.get(selectedClient)){
     const card=document.createElement('article');
-    card.innerHTML='<strong>'+escapeHtml(clientLabel(a))+'</strong><small>'+escapeHtml(visitLabel(a))+'</small><p>'+escapeHtml(a.service||'Appointment')+'</p><b>Client notes</b><p>'+escapeHtml(a.client_notes||'No notes yet.')+'</p>';
+    card.innerHTML='<strong>'+contactMarkup(a)+'</strong><small>'+escapeHtml(visitLabel(a))+'</small><p>'+escapeHtml(a.service||'Appointment')+'</p><b>Client notes</b><p>'+escapeHtml(a.client_notes||'No notes yet.')+'</p>';
     card.appendChild(actionButton(a.client_notes?'Edit notes':'Add notes',()=>{
       noteTarget=a;
-      $('noteVisit').textContent=clientLabel(a)+' · '+visitLabel(a);
+      $('noteVisit').innerHTML=contactMarkup(a)+' · '+escapeHtml(visitLabel(a));
       $('noteText').value=a.client_notes||'';
       $('noteStatus').textContent='';
       $('noteDialog').showModal();
