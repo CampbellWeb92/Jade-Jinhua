@@ -5,14 +5,26 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111111",
+  "background_color": "#000000",
   "theme_color": "#35154c",
   "icons": [
     {
-      "src": "images/logo-app.png",
+      "src": "images/jade-black-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/jade-black-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "images/jade-black-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
