@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<title>Jade Jinhua · Supabase setup</title>
+<style>
+*{box-sizing:border-box}body{color:#ebe8f2;background:radial-gradient(ellipse at top,#311345,#09060e 65%);min-height:100vh;margin:0;padding:28px 18px;font:16px/1.6 system-ui}main{margin:auto;max-width:560px}img{display:block;width:142px;margin:auto}h1{font:36px Georgia;text-align:center}form{border:1px solid #685979;background:#181121;padding:clamp(16px,4vw,32px);border-radius:24px}input,button{display:block;width:100%;border:1px solid #79648c;background:#100919;border-radius:10px;color:white;padding:14px;font:16px system-ui;margin:8px 0 20px}button{background:#e1ddea;color:#261136;cursor:pointer;font-weight:650;margin-bottom:0}small{color:#cec3df}p{overflow-wrap:anywhere}
+</style></head>
+<body><main><img src="../Jade/schedule/images/logo-app.png" alt="Jade Jinhua">
+<h1>Connect your booking calendar</h1>
+<p>Use the new Jade Jinhua project in Supabase. This tool creates a shared settings file on your device. It makes no network requests.</p>
+<form id="settings" autocomplete="off">
+<label>Project URL<input type="url" id="url" placeholder="https://yourproject.supabase.co" required></label>
+<label>Publishable key<input id="key" placeholder="sb_publishable_…" required spellcheck="false"></label>
+<small>Use only the publishable key from the Connect panel. Never enter a password or a secret key here.</small>
+<button>Save config.js</button><p id="result" role="status"></p>
+</form>
+<p>Replace the config.js file inside Jade, then upload the contents of Jade to your host. Follow START-HERE.txt to set up the database, login and password recovery.</p>
+</main>
+<script>
+const field=id=>document.getElementById(id);
+field('settings').onsubmit=e=>{
+ e.preventDefault();
+ const url=field('url').value.trim().replace(/\/$/,''),key=field('key').value.trim(),out=field('result');
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)){out.textContent='Copy the HTTPS project URL ending in .supabase.co without a path.';return}
+ if(!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(key)){out.textContent='Use the publishable key beginning with sb_publishable_.';return}
+ const data='window.SCHEDULE_SUPABASE_URL = window.SUPABASE_URL = '+JSON.stringify(url)+';\nwindow.SCHEDULE_SUPABASE_PUBLISHABLE_KEY = window.SUPABASE_PUBLISHABLE_KEY = '+JSON.stringify(key)+';\n';
+ const link=document.createElement('a');link.download='config.js';link.href=URL.createObjectURL(new Blob([data],{type:'text/javascript'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ out.textContent='File generated. Replace Jade/config.js with your download. The live connection still needs testing.';
+}
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "name": "Jade Jinhua Schedule",
+  "short_name": "Jade Jinhua",
+  "description": "Jade Jinhua appointment availability schedule",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#35154c",
+  "icons": [
+    {
+      "src": "images/logo-app.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
