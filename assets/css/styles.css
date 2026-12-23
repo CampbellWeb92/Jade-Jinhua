@@ -227,7 +227,7 @@ a {
 }
 
 .brand img {
-  width: min(150px, 42vw);
+  width: min(135px, 37.8vw);
   height: auto;
 }
 
@@ -1389,7 +1389,7 @@ footer p {
   }
 
   .brand img {
-    width: min(140px, 44vw);
+    width: min(126px, 39.6vw);
   }
 
   .menu-toggle {
@@ -1931,7 +1931,7 @@ button,
 
 @media (max-width: 900px) and (orientation: landscape) and (min-width: 600px) {
   .brand img {
-    width: 105px;
+    width: 95px;
   }
 
   .nav {
@@ -2522,7 +2522,7 @@ button,
   }
 
   .brand img {
-    width: min(100px, 28vw);
+    width: min(90px, 25.2vw);
   }
 
   .menu-toggle {
