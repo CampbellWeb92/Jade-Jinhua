@@ -209,8 +209,8 @@ isOpen=minutes>=540 && minutes<1140;closingTime="19:00";
   const setHelpMessage = (id,message,isError=false) => { const helper=byId(id); if(!helper)return; helper.textContent=message; helper.classList.toggle("field-error",isError); };
   const syncClientTypeButtons = () => clientTypeButtons.forEach(btn=>{ const selected=btn.dataset.clientType===clientType?.value; btn.classList.toggle("selected",selected); btn.setAttribute("aria-checked",String(selected)); });
   const syncServiceChoiceButtons = () => serviceChoiceButtons.forEach(btn=>{ const selected=btn.dataset.serviceValue===serviceSelect?.value; btn.classList.toggle("selected",selected); btn.setAttribute("aria-checked",String(selected)); });
-  const updateProgress = () => bookingProgressItems.forEach(item=>{ const step=Number(item.dataset.progressStep); const reached=step<=maxReachedBookingStep; item.dataset.state=step===currentBookingStep?"current":reached?"complete":"future"; item.setAttribute("aria-disabled",String(!reached)); item.tabIndex=reached?0:-1; item.setAttribute("role","button"); });
-  const goToBookingStep = (step,scroll=true) => { currentBookingStep=Math.min(4,Math.max(1,Number(step)||1)); maxReachedBookingStep=Math.max(maxReachedBookingStep,currentBookingStep); bookingStepPanels.forEach(panel=>panel.hidden=Number(panel.dataset.bookingStep)!==currentBookingStep); updateProgress(); if(scroll) bookingForm?.scrollIntoView({behavior:"smooth",block:"start"}); };
+  const updateProgress = () => bookingProgressItems.forEach(item=>{ const step=Number(item.dataset.progressStep); const reached=step<=maxReachedBookingStep; if(step===currentBookingStep)item.setAttribute("aria-current","step");else item.removeAttribute("aria-current"); item.dataset.state=step===currentBookingStep?"current":reached?"complete":"future"; item.setAttribute("aria-disabled",String(!reached)); item.tabIndex=reached?0:-1; item.setAttribute("role","button"); });
+  const goToBookingStep = (step,scroll=true) => { currentBookingStep=Math.min(4,Math.max(1,Number(step)||1)); maxReachedBookingStep=Math.max(maxReachedBookingStep,currentBookingStep); bookingStepPanels.forEach(panel=>panel.hidden=Number(panel.dataset.bookingStep)!==currentBookingStep); updateProgress(); updatePriceSummary(); if(scroll) bookingForm?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"}); };
   const validateStepOne = () => {
     let valid=true;
     const name=nameInput?.value.trim()||"", phone=phoneInput?.value.trim()||"";
@@ -349,14 +349,14 @@ holidayName=holiday?.name||"";
     available.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="time-choice";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.dataset.time=t;b.textContent=t;b.addEventListener("click",()=>{timeButtons.querySelectorAll(".time-choice").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-checked","false");});b.classList.add("selected");b.setAttribute("aria-checked","true");timeInput.value=t;setTimeHelp(`${t} selected.`);updateReviewAppointment();});timeButtons.appendChild(b);if(t===preferred)b.click();});
   };
   const validateDateAndTime = () => {
-    const service=getSelectedService();if(!service){serviceSelect?.focus();return false;}if(!selectedDateKey||!["available","holiday","partial"].includes(statusForDay(selectedDateKey))){dateDisplay?.setAttribute("aria-invalid","true");setDateHelp(dateDisplay,"Please choose an available date.",true);return false;}if(!timeInput?.value||!availableStartSlots(selectedDateKey,service).includes(timeInput.value)){setTimeHelp("Please choose one of the available appointment times.",true);timeButtons?.scrollIntoView({behavior:"smooth",block:"center"});return false;}return true;
+    const service=getSelectedService();if(!service){serviceSelect?.focus();return false;}if(!selectedDateKey||!["available","holiday","partial"].includes(statusForDay(selectedDateKey))){dateDisplay?.setAttribute("aria-invalid","true");setDateHelp(dateDisplay,"Please choose an available date.",true);return false;}if(!timeInput?.value||!availableStartSlots(selectedDateKey,service).includes(timeInput.value)){setTimeHelp("Please choose one of the available appointment times.",true);timeButtons?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});return false;}return true;
   };
   const findNextAvailable = () => {
     const service=getSelectedService();nextAvailableChoice=null;if(!service){if(nextAvailableCard)nextAvailableCard.hidden=true;return;}
     const start=parseLocalDate(todayKey());for(let i=0;i<=liveSettings.maxAdvanceDays;i+=1){const key=localDateString(addDays(start,i)),times=availableStartSlots(key,service);if(times.length){nextAvailableChoice={day:key,time:times[0]};break;}}
     if(nextAvailableCard)nextAvailableCard.hidden=false;if(nextAvailableText)nextAvailableText.textContent=nextAvailableChoice?`${formatDate(nextAvailableChoice.day)} at ${nextAvailableChoice.time}`:"No appointment currently available in the booking window";if(nextAvailableBtn)nextAvailableBtn.disabled=!nextAvailableChoice;
   };
-  nextAvailableBtn?.addEventListener("click",()=>{if(!nextAvailableChoice)return;calendarViewDate=startOfMonth(parseLocalDate(nextAvailableChoice.day));selectBookingDate(nextAvailableChoice.day);renderTimeButtons(nextAvailableChoice.day,nextAvailableChoice.time);document.querySelector(".booking-date-field")?.scrollIntoView({behavior:"smooth",block:"start"});});
+  nextAvailableBtn?.addEventListener("click",()=>{if(!nextAvailableChoice)return;calendarViewDate=startOfMonth(parseLocalDate(nextAvailableChoice.day));selectBookingDate(nextAvailableChoice.day);renderTimeButtons(nextAvailableChoice.day,nextAvailableChoice.time);document.querySelector(".booking-date-field")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});});
   const applyScheduleRows = (rows) => {liveSchedule={};(rows||[]).forEach(r=>{liveSchedule[r.day]={wholeDay:Boolean(r.whole_day),blockedSlots:Array.isArray(r.blocked_slots)?r.blocked_slots:[],customSlots:Array.isArray(r.custom_slots)?r.custom_slots:[],publicNote:String(r.public_note??r.private_note??"").trim()};});};
   const applyBlockRows = (rows) => {liveBlocks={};(rows||[]).forEach(r=>{(liveBlocks[r.day] ||= []).push({id:r.appointment_id,startTime:String(r.start_time).slice(0,5),endTime:String(r.end_time).slice(0,5),kind:r.kind,publicNote:r.public_note||""});});};
   const applyHolidayRows = (rows) => {holidayOverrides={};(rows||[]).forEach(r=>holidayOverrides[r.day]={name:r.name||"",mode:r.mode,customSlots:r.custom_slots||[],publicNote:r.public_note||""});};
@@ -399,7 +399,14 @@ holidayName=holiday?.name||"";
   calendarPrev?.addEventListener("click",()=>{calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()-1,1);renderBookingCalendar();});
   calendarNext?.addEventListener("click",()=>{calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+1,1);renderBookingCalendar();});
  const getPriceBreakdown=()=>{const service=getSelectedService();return {service,total:service?.price||0}};
- const updatePriceSummary=()=>{const p=getPriceBreakdown();basePriceOutput.textContent=totalPriceOutput.textContent=p.service?formatMoney(p.total):"—";updateReviewAppointment()};
+ const updatePriceSummary=()=>{const p=getPriceBreakdown();
+   byId("liveChoice").hidden=!p.service||currentBookingStep===4;
+   byId("liveService").textContent=p.service?p.service.title+" · "+p.service.duration+" min":"";
+   byId("livePrice").textContent=p.service?formatMoney(p.total):"";
+   byId("reviewName").textContent=nameInput.value.trim();
+   byId("reviewNumber").textContent=phoneInput.value.trim();
+   document.querySelectorAll("[data-book-service]").forEach(b=>b.classList.toggle("chosen-rate",b.dataset.bookService===p.service?.value));
+   basePriceOutput.textContent=totalPriceOutput.textContent=p.service?formatMoney(p.total):"—";updateReviewAppointment()};
   serviceSelect?.addEventListener("change",()=>{syncServiceChoiceButtons();if(timeInput)timeInput.value="";renderBookingCalendar();renderTimeButtons(selectedDateKey);findNextAvailable();updatePriceSummary();});
   clientType?.addEventListener("change",()=>{syncClientTypeButtons();updatePriceSummary();});
   clientTypeButtons.forEach(btn=>btn.addEventListener("click",()=>{if(!clientType)return;clientType.value=btn.dataset.clientType||"";clientType.dispatchEvent(new Event("change",{bubbles:true}));}));
@@ -416,7 +423,7 @@ holidayName=holiday?.name||"";
   phoneInput?.addEventListener("input",()=>{if(phoneInput.value.trim())setHelpMessage("phoneHelp","Used only for your booking request and confirmation.");});
   syncClientTypeButtons();syncServiceChoiceButtons();updatePriceSummary();updateProgress();renderBookingCalendar();connectLiveSchedule();
   const serviceLinks=[...document.querySelectorAll("[data-book-service]")];
-const openBookingFromService=control=>{serviceSelect.value=control.dataset.bookService;serviceSelect.dispatchEvent(new Event("change",{bubbles:true}));goToBookingStep(1,false);bookingForm.scrollIntoView({behavior:"smooth"})};
+const openBookingFromService=control=>{serviceSelect.value=control.dataset.bookService;serviceSelect.dispatchEvent(new Event("change",{bubbles:true}));goToBookingStep(1,false);bookingForm.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
   serviceLinks.forEach(control=>control.addEventListener("click",()=>openBookingFromService(control)));
   const savePendingRequest = async (price) => {
     if(!scheduleDb||!scheduleReady)return {saved:false,error:"Live booking database unavailable"};
@@ -461,75 +468,46 @@ const price=getPriceBreakdown();
     if(whatsappWindow) whatsappWindow.location.href=whatsappUrl; else window.location.href=whatsappUrl;
   });
   window.addEventListener("pagehide",()=>{if(scheduleDb)scheduleChannels.forEach(ch=>scheduleDb.removeChannel(ch));});
-  // Gallery carousel
-  const gallery = byId("gallery");
-  const track = byId("galleryTrack");
-  const slides = track ? [...track.querySelectorAll(".gallery-slide")] : [];
-  const previousButton = byId("galleryPrev");
-  const nextButton = byId("galleryNext");
-  const dotsContainer = byId("galleryDots");
-  const counter = byId("galleryCounter");
-  let currentSlide = 0;
-  let touchStartX = 0;
-  let touchStartY = 0;
-  gallery?.addEventListener("contextmenu", (event) => event.preventDefault());
-  gallery?.addEventListener("dragstart", (event) => event.preventDefault());
-  slides.forEach((slide) => {
-    slide.querySelectorAll("img").forEach((image) => {
-      image.draggable = false;
-      image.setAttribute("draggable", "false");
-    });
-  });
-  const goToSlide = (index) => {
-    if (!track || !slides.length) return;
-    currentSlide = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${currentSlide * 100}%)`;
-    slides.forEach((slide, slideIndex) => {
-      slide.setAttribute("aria-hidden", String(slideIndex !== currentSlide));
-    });
-    dotsContainer?.querySelectorAll(".gallery-dot").forEach((dot, dotIndex) => {
-      dot.setAttribute("aria-current", String(dotIndex === currentSlide));
-      dot.setAttribute("aria-label", `Show gallery image ${dotIndex + 1} of ${slides.length}`);
-    });
-    if (counter) counter.textContent = `${currentSlide + 1} / ${slides.length}`;
-  };
-  if (dotsContainer && slides.length) {
-    slides.forEach((_, index) => {
-      const dot = document.createElement("button");
-      dot.className = "gallery-dot";
-      dot.type = "button";
-      dot.addEventListener("click", () => goToSlide(index));
-      dotsContainer.appendChild(dot);
-    });
+  // Gallery and keyboard-accessible photo viewer.
+  const viewer=byId('photoViewer'),full=byId('photoFull');
+  const tiles=[...document.querySelectorAll('.photo-tile')];
+  let photo=0,gesture=null;
+  function showPhoto(n){
+    photo=(n+tiles.length)%tiles.length;
+    const image=tiles[photo].querySelector('img');
+    full.src=image.src; full.alt=image.alt;
+    byId('photoCount').textContent=(photo+1)+' / '+tiles.length;
   }
-  previousButton?.addEventListener("click", () => goToSlide(currentSlide - 1));
-  nextButton?.addEventListener("click", () => goToSlide(currentSlide + 1));
-  gallery?.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goToSlide(currentSlide - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goToSlide(currentSlide + 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      goToSlide(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      goToSlide(slides.length - 1);
-    }
-  });
-  gallery?.addEventListener("touchstart", (event) => {
-    touchStartX = event.changedTouches[0].screenX;
-    touchStartY = event.changedTouches[0].screenY;
-  }, { passive: true });
-  gallery?.addEventListener("touchend", (event) => {
-    const deltaX = event.changedTouches[0].screenX - touchStartX;
-    const deltaY = event.changedTouches[0].screenY - touchStartY;
-    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) return;
-    goToSlide(deltaX > 0 ? currentSlide - 1 : currentSlide + 1);
-  }, { passive: true });
-  goToSlide(0);
+  tiles.forEach((tile,i)=>tile.onclick=()=>{showPhoto(i);viewer.showModal();document.body.classList.add('viewing-photo')});
+  byId('photoPrev').onclick=()=>showPhoto(photo-1);
+  byId('photoNext').onclick=()=>showPhoto(photo+1);
+  byId('photoClose').onclick=()=>viewer.close();
+  viewer.onclose=()=>{gesture=null;document.body.classList.remove('viewing-photo')};
+  viewer.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photo+(e.key==='ArrowLeft'?-1:1))}
+  };
+  viewer.addEventListener('touchstart',e=>{gesture=e.touches.length===1?e.touches[0]:null},{passive:true});
+  viewer.addEventListener('touchcancel',()=>gesture=null);
+  viewer.addEventListener('touchend',e=>{
+    if(!gesture)return;
+    const dx=e.changedTouches[0].clientX-gesture.clientX,dy=e.changedTouches[0].clientY-gesture.clientY;
+    gesture=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)showPhoto(photo+(dx<0?1:-1));
+  },{passive:true});
+  [viewer,byId('gallery')].forEach(el=>['contextmenu','dragstart'].forEach(type=>el.addEventListener(type,e=>e.preventDefault())));
+  function expandGuide(hash){
+    const guide=byId(hash.slice(1));
+    if(guide?.matches('details.guide-row'))guide.open=true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>expandGuide(link.hash)));
+  window.addEventListener('hashchange',()=>expandGuide(location.hash));
+  expandGuide(location.hash);
+  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const fade=new IntersectionObserver(entries=>{
+      entries.filter(e=>e.isIntersecting).forEach(e=>{e.target.classList.add('arrived');fade.unobserve(e.target)});
+    });
+    document.querySelectorAll('main .section-heading-block, .service-card, .philosophy-card, .hours-location-grid, .booking-heading').forEach(el=>fade.observe(el));
+  }
   // Static mobile navigation menu
   const menuToggle = byId("menuToggle");
   const mainNavigation = byId("mainNavigation");

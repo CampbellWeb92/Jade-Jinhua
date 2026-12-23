@@ -17,7 +17,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=18">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jade Jinhua | Private Appointments in Rosebank">
   <meta property="og:description" content="Private massage appointments in Rosebank near Rosebank Mall, with secure parking and advance booking.">
@@ -30,7 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jade Jinhua","telephone":"+27604761188","address":"Rosebank, Johannesburg, South Africa","priceRange":"R1100–R2000","openingHours":"Mo-Fr 09:00-19:00"}</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=18" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
@@ -87,7 +87,7 @@
       <p>Pure Relaxation • Professional Service • Private Appointments</p>
       <div class="hero-actions">
         <a class="btn btn-outline" href="#rates-and-services">View Rates</a>
-        <a class="btn btn-gold" href="#booking">Book on WhatsApp</a>
+        <a class="btn btn-gold" href="#booking">Book Now</a>
       </div>
     </div>
   </header>
@@ -101,6 +101,7 @@
         </div>
       </div>
     </section>
+   
     <section class="section" id="rates-and-services">
       <div class="container center section-heading-block">
         <span class="eyebrow">Rates &amp; Services</span>
@@ -115,41 +116,6 @@
 <button type="button" class="price-item service-option-link" data-book-service="gfe-90"><span class="price-duration">90 Minutes</span><strong class="price-amount">R2000</strong><span class="book-cue">Book →</span></button>
 </div></div></article>
 
-      </div>
-    </section>
-    <section class="section" id="services-not-offered">
-      <div class="container">
-        <div class="info-card card warning-card">
-          <span class="eyebrow danger-text">Non-Negotiable</span>
-          <h2 class="section-title">Services Not Offered</h2>
-          <ul class="list">
-            <li class="danger">Unprotected oral (OWO)</li>
-            <li class="danger">Bareback</li>
-            <li class="danger">Rubbing, sliding or genital contact without protection</li>
-            <li class="danger">Greek / anal play and rimming</li>
-            <li class="danger">Golden showers and scat fetishes</li>
-            <li class="danger">Spitting</li>
-            <li class="danger">Rough or aggressive play</li>
-            <li class="danger">Fingering, fisting and toys</li>
-            <li class="danger">Threesomes / couples</li>
-            <li class="danger">Same-sex (FH and oral)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="before-you-book">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Before You Book</span>
-        <h2 class="section-title">Everything you need to know</h2>
-        <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
-      </div>
-      <div class="container before-grid">
-        <article class="before-card card"><h3>Private &amp; Appointment Only</h3><p>All visits must be arranged in advance. The exact address is shared only after the booking is confirmed.</p></article>
-        <article class="before-card card"><h3>Secure Parking</h3><p>Secure, private parking is available for scheduled clients.</p></article>
-        <article class="before-card card"><h3>WhatsApp Communication</h3><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered. Voice and video calls are unavailable. This is a drug-free space.</p></article>
-        <article class="before-card card"><h3>Health &amp; Hygiene</h3><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p></article>
-        <article class="before-card card"><h3>Respectful Boundaries</h3><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p></article>
-        <article class="before-card card"><h3>Clear Booking Details</h3><p>Rates, expectations, and appointment details are confirmed before arrival. Video and voice calls are not available.</p></article>
       </div>
     </section>
     <section class="section" aria-label="Hours and location">
@@ -176,17 +142,50 @@
         </article>
       </div>
     </section>
-    <section class="section" id="payment">
-      <div class="container">
-        <div class="info-card card">
-          <span class="eyebrow">Payment Methods</span>
-          <h2 class="section-title">Payment Details</h2>
-          <ul class="list">
+    <section class="section guide" aria-labelledby="guideTitle">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Before You Book</span>
+        <h2 class="section-title" id="guideTitle">Everything you need to know</h2>
+      </div>
+      <div class="container guide-list">
+      <details class="guide-row" id="services-not-offered">
+        <summary>Services Not Offered</summary>
+        <div class="guide-copy"><span class="eyebrow danger-text">Non-Negotiable</span><ul class="list">
+            <li class="danger">Unprotected oral (OWO)</li>
+            <li class="danger">Bareback</li>
+            <li class="danger">Rubbing, sliding or genital contact without protection</li>
+            <li class="danger">Greek / anal play and rimming</li>
+            <li class="danger">Golden showers and scat fetishes</li>
+            <li class="danger">Spitting</li>
+            <li class="danger">Rough or aggressive play</li>
+            <li class="danger">Fingering, fisting and toys</li>
+            <li class="danger">Threesomes / couples</li>
+            <li class="danger">Same-sex (FH and oral)</li>
+          </ul></div>
+      </details>
+      <details class="guide-row" id="before-you-book">
+        <summary>Before You Book</summary>
+        <div class="guide-copy"><p class="muted">A clear summary of privacy, communication, health, parking and appointment expectations.</p><div class="before-grid">
+        <article class="before-card card"><h3>Private &amp; Appointment Only</h3><p>All visits must be arranged in advance. The exact address is shared only after the booking is confirmed.</p></article>
+        <article class="before-card card"><h3>Secure Parking</h3><p>Secure, private parking is available for scheduled clients.</p></article>
+        <article class="before-card card"><h3>WhatsApp Communication</h3><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered. Voice and video calls are unavailable. This is a drug-free space.</p></article>
+        <article class="before-card card"><h3>Health &amp; Hygiene</h3><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p></article>
+        <article class="before-card card"><h3>Respectful Boundaries</h3><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p></article>
+        <article class="before-card card"><h3>Clear Booking Details</h3><p>Rates, expectations, and appointment details are confirmed before arrival. Video and voice calls are not available.</p></article>
+      </div></div>
+      </details>
+      <details class="guide-row" id="payment">
+        <summary>Payment Details</summary>
+        <div class="guide-copy"><ul class="list">
             <li>Cash or instant EFT / PayShap accepted.</li>
             <li>Payment is required before the session begins.</li>
             <li class="danger">Appointments may be cancelled without refund if you are disrespectful, disregard the stated rules and boundaries, or provide false booking information.</li>
-          </ul>
-        </div>
+          </ul></div>
+      </details>
+      <details class="guide-row" id="booking-policies">
+        <summary>Booking Policies</summary>
+        <div class="guide-copy"><p>Requests remain pending until accepted and confirmed on WhatsApp.</p><p> A cancelled booking may be rescheduled to the next suitable available time by prior arrangement. Late arrival may shorten the appointment so that later bookings are not delayed.</p><a href="booking-terms.html">Read the booking terms →</a></div>
+      </details>
       </div>
     </section>
     <section class="section booking-section" id="booking">
@@ -200,9 +199,10 @@
           <ol class="booking-progress" aria-label="Booking progress">
             <li data-progress-step="1" data-state="current"><span>1</span><b>Details</b></li>
             <li data-progress-step="2"><span>2</span><b>Service</b></li>
-            <li data-progress-step="3"><span>3</span><b>Appointment</b></li>
+            <li data-progress-step="3"><span>3</span><b>Date &amp; time</b></li>
             <li data-progress-step="4"><span>4</span><b>Confirm</b></li>
           </ol>
+          <div class="live-choice" id="liveChoice" role="status" hidden><span id="liveService"></span><strong id="livePrice"></strong></div>
           <section class="booking-step-panel" data-booking-step="1" aria-labelledby="bookingStep1Title">
             <div class="booking-step-heading">
               <span class="booking-step-kicker">Step 1 of 4</span>
@@ -334,6 +334,8 @@
                 <h3 id="priceSummaryTitle"><span id="summaryServiceTitle">Choose a service</span></h3>
                 <p id="summaryAppointment">Choose a date and time</p>
               </div>
+              <div class="summary-row"><span>Client</span><strong id="reviewName"></strong></div>
+              <div class="summary-row"><span>WhatsApp</span><strong id="reviewNumber"></strong></div>
               <div class="summary-row"><span>Service</span><strong id="basePrice">—</strong></div>
               <div class="summary-row summary-total"><span>Total</span><strong id="totalPrice">—</strong></div>
             </div>
@@ -353,7 +355,7 @@
               <button type="button" class="btn btn-outline" data-back-step="3">Back</button>
               <button type="submit" class="btn btn-gold form-submit">Continue to WhatsApp</button>
             </div>
-            <p class="whatsapp-note" id="whatsapp-note">You’ll continue to WhatsApp to send the request.</p>
+            <p class="whatsapp-note" id="whatsapp-note" role="status">You’ll continue to WhatsApp to send the request.</p>
           </section>
         </form>
 <p class="closing-message" style="display: block; width: 100%; text-align: center; margin-left: auto; margin-right: auto;">
@@ -361,6 +363,7 @@
   <strong>Jade</strong><br>
   💜
 </p>
+      </div>
     </section>
     <section class="section" id="faq">
       <div class="container center section-heading-block">
@@ -377,31 +380,28 @@
         <details class="faq-item card"><summary>When is the exact address provided?</summary><p>The exact address is shared only after your appointment has been accepted and confirmed.</p></details>
       </div>
     </section>
-    <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
+
+     <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
       <div class="container center section-heading-block">
         <span class="eyebrow">Gallery</span>
-        <h2 class="section-title" id="galleryTitle">A calm private setting</h2>
+        <h2 class="section-title" id="galleryTitle">Visual Showcase</h2>
       </div>
-      <div class="gallery-shell" id="gallery" aria-roledescription="carousel" aria-label="Private appointment setting gallery" tabindex="0">
-        <div class="gallery-viewport">
-          <div class="gallery-track" id="galleryTrack">
-<figure class="gallery-slide" aria-hidden="false"><img src="gallery/jade.jpg" alt="Jade Jinhua · 1" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-<figure class="gallery-slide" aria-hidden="true"><img src="gallery/2.webp" alt="Jade Jinhua · 2" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-<figure class="gallery-slide" aria-hidden="true"><img src="gallery/3.webp" alt="Jade Jinhua · 3" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-<figure class="gallery-slide" aria-hidden="true"><img src="gallery/4.webp" alt="Jade Jinhua · 4" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-<figure class="gallery-slide" aria-hidden="true"><img src="gallery/5.webp" alt="Jade Jinhua · 5" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-<figure class="gallery-slide" aria-hidden="true"><img src="gallery/6.webp" alt="Jade Jinhua · 6" draggable="false"><figcaption>Jade Jinhua</figcaption></figure>
-
-          </div>
-        </div>
-        <button class="gallery-control prev" id="galleryPrev" type="button" aria-label="Show previous gallery image">‹</button>
-        <button class="gallery-control next" id="galleryNext" type="button" aria-label="Show next gallery image">›</button>
-        <div class="gallery-footer">
-          <div class="gallery-dots" id="galleryDots" aria-label="Choose a gallery image"></div>
-          <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 6</span>
-        </div>
+      <div class="container photo-grid" id="gallery">
+        <button type="button" class="photo-tile" aria-label="View photo 1 of 6" aria-haspopup="dialog"><img src="gallery/jade.jpg" loading="lazy" decoding="async" alt="Jade Jinhua · 1" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 2 of 6" aria-haspopup="dialog"><img src="gallery/2.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 2" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 3 of 6" aria-haspopup="dialog"><img src="gallery/3.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 3" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 4 of 6" aria-haspopup="dialog"><img src="gallery/4.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 4" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 5 of 6" aria-haspopup="dialog"><img src="gallery/5.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 5" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 6 of 6" aria-haspopup="dialog"><img src="gallery/6.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 6" draggable="false"><span aria-hidden="true">↗</span></button>
       </div>
+      <dialog id="photoViewer" aria-label="Photo viewer">
+        <div class="viewer-head"><span id="photoCount" aria-live="polite"></span><button type="button" id="photoClose" aria-label="Close photo" autofocus>×</button></div>
+        <img id="photoFull" alt="" draggable="false">
+        <button type="button" id="photoPrev" aria-label="Previous photo">‹</button>
+        <button type="button" id="photoNext" aria-label="Next photo">›</button>
+      </dialog>
     </section>
+
   </main>
   <a href="#hero" id="backToTop" aria-label="Back to the top" title="Back to the top" tabindex="-1">▲</a>
   <footer>
