@@ -1,209 +1,85 @@
-:root {
-  --gold: #c8c3d2;
-  --gold-dark: #ada6bc;
-  --muted: rgba(255,255,255, 0.74);
-  --line: rgba(200,195,210, 0.28);
-  --heading: "Cormorant Garamond", Georgia, serif;
-  --body: "Montserrat", Arial, sans-serif;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+/* Public policies, terms, and page-not-found layout */
 body {
-  margin: 0;
-  background: radial-gradient(circle at top, #160c1e 0, #070707 46%, #030303 100%);
-  color: #ffffff;
-  font-family: var(--body);
-  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 0, #21152c, transparent 56%), #070707;
 }
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid #ebe9ee;
-  outline-offset: 4px;
-}
-
 .legal-header {
-  padding: 24px 18px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(5,5,5, 0.94);
-  text-align: center;
-}
-
-.legal-header img {
-  width: min(145px, 42vw);
-  height: auto;
-}
-
-.legal-main {
-  max-width: 900px;
-  margin: auto;
-  padding: clamp(58px, 8vw, 82px) 20px 100px;
-}
-
-.eyebrow {
-  display: block;
-  color: var(--gold);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-}
-
-.legal-main h1 {
-  margin: 12px 0 16px;
-  font-family: var(--heading);
-  font-size: clamp(2.7rem, 7vw, 4.8rem);
-  font-weight: 600;
-  line-height: 1.05;
-}
-
-.intro {
-  margin: 0 0 36px;
-  color: var(--muted);
-  font-size: 1.02rem;
-}
-
-.legal-card {
-  padding: clamp(28px, 5vw, 48px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(20,20,20, 0.96), rgba(8,8,8, 0.96));
-  box-shadow: 0 18px 48px rgba(0,0,0, 0.45);
-}
-
-.legal-card h2 {
-  margin: 30px 0 8px;
-  color: var(--gold);
-  font-family: var(--heading);
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.legal-card h2:first-child {
-  margin-top: 0;
-}
-
-.legal-card p,
-.legal-card li {
-  color: var(--muted);
-}
-
-.legal-card ul {
-  padding-left: 20px;
-}
-
-.back {
-  display: inline-flex;
-  min-height: 46px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 30px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #b6b0c3, #d6d3dd, #b1abbf);
-  color: #080808;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-decoration: none;
-  text-transform: uppercase;
+  gap: 24px;
+  padding: max(26px, env(safe-area-inset-top)) 20px 0;
 }
-
-.back:hover {
-  background: #d8d5df;
+.legal-header img { display: block; width: clamp(94px, 10vw, 116px); height: auto; }
+.legal-header::before, .legal-header::after {
+  content: "";
+  height: 1px;
+  width: min(27%, 320px);
+  background: linear-gradient(90deg, transparent, var(--line));
 }
-
-.legal-footer {
-  padding: 34px 18px;
-  border-top: 1px solid var(--line);
-  color: rgba(255,255,255, 0.62);
-  font-size: 0.8rem;
+.legal-header::after { transform: scaleX(-1); }
+.legal-main {
+  flex: 1;
+  width: min(1010px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding-block: clamp(30px, 4vw, 58px) clamp(60px, 7vw, 100px);
   text-align: center;
 }
-
-/* Mobile and tablet hardening */
-html,
-body {
-  width: 100%;
-  max-width: 100%;
+.legal-heading { margin-bottom: clamp(34px, 4.25vw, 62px); }
+.legal-main h1 { font-size: clamp(2.75rem, 6.8vw, 6rem); }
+.legal-main h1 i { color: var(--gold); }
+.intro {
+  max-width: 65ch;
+  color: var(--muted);
+  margin: 20px auto 0;
+  line-height: 1.85;
+  text-wrap: balance;
 }
-
-body {
-  overflow-x: hidden;
+.legal-card {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-
-.legal-card,
-.legal-main {
-  min-width: 0;
+.legal-card > * {
+  padding-block: clamp(24px, 3vw, 42px);
+  border-top: 1px solid var(--line);
 }
-
-.legal-card a {
-  overflow-wrap: anywhere;
+.legal-card h2 {
+  grid-column: 1;
+  padding-right: 13%;
+  color: var(--gold-bright);
+  font: 400 clamp(1.7rem, 2.5vw, 2.17rem)/1.15 var(--heading);
+  text-wrap: pretty;
 }
-
-@media (max-width: 600px) {
-  .legal-header {
-    padding-top: max(18px, env(safe-area-inset-top));
-    padding-right: max(14px, env(safe-area-inset-right));
-    padding-bottom: 18px;
-    padding-left: max(14px, env(safe-area-inset-left));
-  }
-
-  .legal-header img {
-    width: min(125px, 40vw);
-  }
-
-  .legal-main {
-    padding: 46px max(14px, env(safe-area-inset-right)) max(72px, calc(env(safe-area-inset-bottom) + 48px)) max(14px, env(safe-area-inset-left));
-  }
-
-  .legal-main h1 {
-    font-size: clamp(2.35rem, 13vw, 3.35rem);
-    overflow-wrap: anywhere;
-  }
-
-  .intro {
-    margin-bottom: 28px;
-    font-size: 0.96rem;
-  }
-
-  .legal-card {
-    padding: 24px 18px;
-    border-radius: 14px;
-  }
-
-  .legal-card h2 {
-    margin-top: 25px;
-    font-size: 1.55rem;
-  }
-
-  .legal-card ul {
-    padding-left: 18px;
-  }
-
-  .back {
-    width: 100%;
-    min-height: 48px;
-  }
-
-  .legal-footer {
-    padding-right: max(16px, env(safe-area-inset-right));
-    padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 22px));
-    padding-left: max(16px, env(safe-area-inset-left));
-    overflow-wrap: anywhere;
-  }
+.legal-card p { color: var(--muted); line-height: 1.95; font-size: .95rem; }
+.back { margin-top: clamp(36px, 5vw, 62px); }
+.back::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+}
+.legal-footer {
+  text-align: center;
+  background: var(--black);
+  border-top: 1px solid var(--line-soft);
+  color: var(--gold);
+  font-size: .78rem;
+  letter-spacing: .05em;
+  padding: 32px 20px max(32px, env(safe-area-inset-bottom));
+}
+@media (max-width: 760px) {
+  .intro { font-size: .9rem; }
+  .legal-card { display: block; }
+  .legal-card h2 { padding: 25px 0 12px; }
+  .legal-card p { padding: 0 0 26px; border: 0; font-size: .9rem; }
+  .legal-heading .eyebrow { letter-spacing: .15em; }
+  .legal-heading .eyebrow::before, .legal-heading .eyebrow::after { width: 35px; }
 }

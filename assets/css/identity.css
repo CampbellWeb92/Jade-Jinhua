@@ -1,0 +1,182 @@
+/* Type and design tokens shared by all five public pages. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/CormorantGaramond_400Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/CormorantGaramond_400Regular_Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/CormorantGaramond_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("../fonts/Montserrat_400Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("../fonts/Montserrat_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --emerald: #280d3e;
+  --emerald-light: #3c135e;
+  --gold: #c8c3d2;
+  --gold-bright: #e5e3ea;
+  --gold-dark: #ada6bc;
+  --black: #050505;
+  --surface: #101010;
+  --surface-raised: #171717;
+  --white: #ffffff;
+  --muted: rgba(255,255,255, 0.74);
+  --line: rgba(200,195,210, 0.28);
+  --line-soft: rgba(255,255,255, 0.11);
+  --danger: #b57de4;
+  --success: #9e60d3;
+  --shadow: 0 18px 50px rgba(0,0,0, 0.45);
+  --heading: "Cormorant Garamond", Georgia, serif;
+  --body: "Montserrat", Arial, sans-serif;
+  --radius: 18px;
+  --section-space: clamp(64px, 8vw, 104px);
+}
+
+
+:root {
+  --gutter: max(clamp(20px, 6vw, 106px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --content: 1160px;
+  --silver: linear-gradient(115deg, #b6b0c3, #e5e3ea 48%, #c8c3d2 90%);
+  --plum: #100d15;
+  --rule: linear-gradient(90deg, transparent, var(--line) 24%, var(--line) 76%, transparent);
+  --star: polygon(50% 0%, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #070707;
+  color: var(--white);
+  font: 400 1rem/1.75 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #ebe9ee; outline-offset: 4px; }
+::selection { color: white; background: #45235b; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font: 400 1em/1.04 var(--heading);
+  text-wrap: balance;
+  letter-spacing: -.028em;
+}
+h1 i, h2 i { font-weight: 400; }
+h2 i { color: var(--gold); }
+.icon { width: 1.25em; height: 1.25em; flex-shrink: 0; }
+.container {
+  width: min(var(--content), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+  color: var(--gold);
+  font-size: clamp(.63rem, .78vw, .72rem);
+  font-weight: 700;
+  line-height: 1.65;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+.eyebrow::before, .center .eyebrow::after, .modal-box .eyebrow::after,
+.legal-heading .eyebrow::after {
+  content: "";
+  width: 54px;
+  height: 11px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, transparent, currentColor);
+  clip-path: polygon(0 45%, 80% 45%, 87% 34%, 90% 0, 93% 34%, 100% 50%, 93% 66%, 90% 100%, 87% 66%, 80% 55%, 0 55%);
+}
+.eyebrow::after { transform: scaleX(-1); }
+.center, .legal-heading { text-align: center; }
+.center .eyebrow, .legal-heading .eyebrow, .modal-box .eyebrow { justify-content: center; }
+.muted, .section-intro { color: var(--muted); }
+.danger-text { color: var(--danger); }
+.section-heading-block { margin-block-end: clamp(30px, 3.2vw, 48px); }
+.section-title { font-size: clamp(2.75rem, 4.75vw, 4.55rem); }
+.section-intro { margin-top: 18px; font-size: .94rem; text-wrap: pretty; }
+
+/* Soft silver actions */
+.btn, .nav-book {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 50px;
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font: 700 .72rem/1.4 var(--body);
+  letter-spacing: .105em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, color .22s ease;
+}
+.btn-gold, .nav-book {
+  color: #080808;
+  border-color: #ffffff42;
+  background: var(--silver);
+  box-shadow: 0 8px 26px #c8c3d222;
+}
+.btn-outline {
+  color: white;
+  background: #11061a85;
+  border-color: #d3ccdca6;
+}
+.btn:hover, .nav-book:hover { transform: translateY(-2px); }
+.btn-gold:hover, .nav-book:hover {
+  background: #d8d5df;
+  box-shadow: 0 14px 30px #c8c3d247;
+}
+.btn-outline:hover { background: var(--emerald-light); }
+.btn:disabled { cursor: default; opacity: .55; }
+.btn .icon, .nav-book .icon { width: 18px; height: 18px; }
+.btn-outline .icon { transition: transform .24s; }
+.btn-outline:hover .icon { transform: translateX(4px); }
+
+@media (max-width: 700px) {
+  :root { --section-space: clamp(50px, 13.8vw, 80px); }
+  .eyebrow { margin-bottom: 12px; gap: 10px; font-size: .62rem; letter-spacing: .19em; }
+  .eyebrow::before, .eyebrow::after { max-width: 40px; }
+  .section-title { font-size: clamp(2.38rem, 10vw, 3.4rem); }
+  .section-intro { font-size: .88rem; margin-top: 14px; }
+  .btn, .nav-book { padding-inline: 18px; gap: 9px; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .btn:hover, .nav-book:hover { transform: none; }
+}

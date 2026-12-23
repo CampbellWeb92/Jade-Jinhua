@@ -13,20 +13,12 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preload" as="image" href="spa-hero.webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
-    as="style">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet">
-  </noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20">
+  <link rel="preload" href="assets/fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Montserrat_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/identity.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=21">
+  <link rel="stylesheet" href="assets/css/booking.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jade Jinhua | Private Appointments in Rosebank">
   <meta property="og:description"
@@ -63,16 +55,18 @@
       <span aria-hidden="true"></span>
     </button>
     <nav class="nav" id="mainNavigation" aria-label="Main navigation">
-      <a href="#philosophy">About</a>
-      <a href="#rates-and-services">Rates</a>
-      <a href="#services-not-offered">Services Not Offered</a>
-      <a href="#before-you-book">Before You Book</a>
-      <a href="#hours">Hours</a>
-      <a href="#location">Location</a>
-      <a href="#payment">Payment</a>
-      <a href="#faq">FAQ</a>
-      <a href="#gallery-showcase">Gallery</a>
-      <a class="nav-book" href="#booking">Book Now</a>
+      <div class="nav-links">
+        <a href="#philosophy">About</a>
+        <a href="#rates-and-services">Rates</a>
+        <a href="#services-not-offered">Services Not Offered</a>
+        <a href="#before-you-book">Before You Book</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+        <a href="#payment">Payment</a>
+        <a href="#faq">FAQ</a>
+        <a href="#gallery-showcase">Gallery</a>
+      </div>
+      <a class="nav-book" href="#booking"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h.5M8 17h1m3 0h1"/></svg>Book Now</a>
     </nav>
   </div>
   <div class="sparkles" aria-hidden="true">
@@ -81,8 +75,9 @@
   <div class="modal-overlay" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle"
     aria-describedby="ageGateDescription" hidden>
     <div class="modal-box card" tabindex="-1">
+      <div class="gate-brand" aria-hidden="true"><img src="logo.webp" width="90" height="90" alt=""></div>
       <span class="eyebrow">Adults Only</span>
-      <h2 id="ageGateTitle">18+ Verification</h2>
+      <h2 id="ageGateTitle">18+ <i>Verification</i></h2>
       <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm
         that you are 18 or older to continue.</p>
       <div class="modal-actions">
@@ -97,50 +92,53 @@
     </picture>
     <div class="hero-inner">
       <span class="eyebrow">Rosebank · Johannesburg</span>
-      <h1>Jade Jinhua</h1>
-      <p>Pure Relaxation • Professional Service • Private Appointments</p>
+      <h1>Jade <i>Jinhua</i></h1>
+      <p><span class="hero-line">Pure Relaxation <span class="point">•</span> Professional Service</span> <span class="hero-line"><span class="point">•</span> Private Appointments</span></p>
       <div class="hero-actions">
-        <a class="btn btn-outline" href="#rates-and-services">View Rates</a>
-        <a class="btn btn-gold" href="#booking">Book Now</a>
+        <a class="btn btn-outline" href="#rates-and-services">View Rates<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn btn-gold" href="#booking"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h.5M8 17h1m3 0h1"/></svg>Book Now</a>
       </div>
     </div>
+    <a class="down" href="#philosophy" aria-label="My Philosophy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </a>
   </header>
   <main id="main-content">
-    <section class="section" id="philosophy">
-      <div class="container">
-        <div class="philosophy-card card">
+    <div class="story section">
+      <div class="container spread">
+        <section class="philosophy-card card" id="philosophy">
           <span class="eyebrow">My Philosophy</span>
-          <h2 class="section-title">Relaxed, refreshed &amp; cared for</h2>
+          <h2 class="section-title">Relaxed, refreshed <i>&amp; cared for</i></h2>
           <p>Jade Jinhua offers private, appointment-only massage services in Johannesburg. Each visit is arranged to
             provide a calm, welcoming and discreet experience where you can step away from daily stress and leave
             feeling refreshed.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Gallery</span>
-        <h2 class="section-title" id="galleryTitle">Visual showcase</h2>
-      </div>
-      <div class="container photo-grid" id="gallery">
-        <button type="button" class="photo-tile" aria-label="View photo 1 of 6" aria-haspopup="dialog"><img
-            src="gallery/jade.jpg" loading="lazy" decoding="async" alt="Jade Jinhua · 1" draggable="false"><span
-            aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 2 of 6" aria-haspopup="dialog"><img
-            src="gallery/2.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 2" draggable="false"><span
-            aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 3 of 6" aria-haspopup="dialog"><img
-            src="gallery/3.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 3" draggable="false"><span
-            aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 4 of 6" aria-haspopup="dialog"><img
-            src="gallery/4.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 4" draggable="false"><span
-            aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 5 of 6" aria-haspopup="dialog"><img
-            src="gallery/5.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 5" draggable="false"><span
-            aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 6 of 6" aria-haspopup="dialog"><img
-            src="gallery/6.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 6" draggable="false"><span
-            aria-hidden="true">↗</span></button>
+        </section>
+        <section id="gallery-showcase" aria-labelledby="galleryTitle">
+          <div class="section-heading-block">
+            <span class="eyebrow">Gallery</span>
+            <h2 class="section-title" id="galleryTitle">Visual <i>showcase</i></h2>
+          </div>
+          <div class="photo-grid" id="gallery">
+            <button type="button" class="photo-tile" aria-label="View photo 1 of 6" aria-haspopup="dialog"><img
+                src="gallery/jade.jpg" loading="lazy" decoding="async" alt="Jade Jinhua · 1" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+            <button type="button" class="photo-tile" aria-label="View photo 2 of 6" aria-haspopup="dialog"><img
+                src="gallery/2.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 2" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+            <button type="button" class="photo-tile" aria-label="View photo 3 of 6" aria-haspopup="dialog"><img
+                src="gallery/3.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 3" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+            <button type="button" class="photo-tile" aria-label="View photo 4 of 6" aria-haspopup="dialog"><img
+                src="gallery/4.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 4" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+            <button type="button" class="photo-tile" aria-label="View photo 5 of 6" aria-haspopup="dialog"><img
+                src="gallery/5.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 5" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+            <button type="button" class="photo-tile" aria-label="View photo 6 of 6" aria-haspopup="dialog"><img
+                src="gallery/6.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 6" draggable="false"><span
+                aria-hidden="true">↗</span></button>
+          </div>
+        </section>
       </div>
       <dialog id="photoViewer" aria-label="Photo viewer">
         <div class="viewer-head"><span id="photoCount" aria-live="polite"></span><button type="button" id="photoClose"
@@ -149,11 +147,11 @@
         <button type="button" id="photoPrev" aria-label="Previous photo">‹</button>
         <button type="button" id="photoNext" aria-label="Next photo">›</button>
       </dialog>
-    </section>
+    </div>
     <section class="section" id="rates-and-services">
       <div class="container center section-heading-block">
         <span class="eyebrow">Rates &amp; Services</span>
-        <h2 class="section-title">Choose your appointment</h2>
+        <h2 class="section-title">Choose your <i>appointment</i></h2>
         <p class="section-intro">Choose your appointment below and continue to WhatsApp.</p>
       </div>
       <div class="container services-grid">
@@ -184,14 +182,14 @@
             </div>
           </div>
         </article>
-
       </div>
     </section>
-    <section class="section" aria-label="Hours and location">
+    <section class="section visit" aria-label="Hours and location">
       <div class="container hours-location-grid">
         <article class="info-card card" id="hours">
+          <svg class="visit-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="14"/><path d="M18 9v9l6 3.5"/></svg>
           <span class="eyebrow">Availability</span>
-          <h2 class="section-title">Business Hours</h2>
+          <h2 class="section-title">Business <i>Hours</i></h2>
           <div class="status" id="businessStatus" data-state="checking" role="status" aria-live="polite">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="statusText">Checking Johannesburg time…</span>
@@ -206,8 +204,9 @@
           <p class="public-holiday-note">Strictly by appointment.</p>
         </article>
         <article class="info-card card" id="location">
+          <svg class="visit-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M29 14.5C29 23 18 33 18 33S7 23 7 14.5a11 11 0 0 1 22 0Z"/><circle cx="18" cy="14.5" r="4"/></svg>
           <span class="eyebrow">Rosebank</span>
-          <h2 class="section-title">Location</h2>
+          <h2 class="section-title"><i>Location</i></h2>
           <p class="center muted">I work at a lovely shared house in Rosebank near the Rosebank Mall. Private and
             discreet with safe off-street parking.</p>
           <p class="center"><strong>The exact address is shared only after a booking has been confirmed.</strong></p>
@@ -215,94 +214,96 @@
       </div>
     </section>
     <section class="section guide" aria-labelledby="guideTitle">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Before You Book</span>
-        <h2 class="section-title" id="guideTitle">Everything you need to know</h2>
-      </div>
-      <div class="container guide-list">
-        <details class="guide-row" id="services-not-offered">
-          <summary>Services Not Offered</summary>
-          <div class="guide-copy"><span class="eyebrow danger-text">Non-Negotiable</span>
-            <ul class="list">
-              <li class="danger">Unprotected oral (OWO)</li>
-              <li class="danger">Bareback</li>
-              <li class="danger">Rubbing, sliding or genital contact without protection</li>
-              <li class="danger">Greek / anal play and rimming</li>
-              <li class="danger">Golden showers and scat fetishes</li>
-              <li class="danger">Spitting</li>
-              <li class="danger">Rough or aggressive play</li>
-              <li class="danger">Fingering, fisting and toys</li>
-              <li class="danger">Threesomes / couples</li>
-              <li class="danger">Same-sex (FH and oral)</li>
-            </ul>
-          </div>
-        </details>
-        <details class="guide-row" id="before-you-book">
-          <summary>Before You Book</summary>
-          <div class="guide-copy">
-            <p class="muted">A clear summary of privacy, communication, health, parking and appointment expectations.
-            </p>
-            <div class="before-grid">
-              <article class="before-card card">
-                <h3>Private &amp; Appointment Only</h3>
-                <p>All visits must be arranged in advance. The exact address is shared only after the booking is
-                  confirmed.</p>
-              </article>
-              <article class="before-card card">
-                <h3>Secure Parking</h3>
-                <p>Secure, private parking is available for scheduled clients.</p>
-              </article>
-              <article class="before-card card">
-                <h3>WhatsApp Communication</h3>
-                <p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and
-                  international numbers cannot be answered. Voice and video calls are unavailable. This is a drug-free
-                  space.</p>
-              </article>
-              <article class="before-card card">
-                <h3>Health &amp; Hygiene</h3>
-                <p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell,
-                  and note that this is a drug-free zone.</p>
-              </article>
-              <article class="before-card card">
-                <h3>Respectful Boundaries</h3>
-                <p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated
-                  rules will end the appointment.</p>
-              </article>
-              <article class="before-card card">
-                <h3>Clear Booking Details</h3>
-                <p>Rates, expectations, and appointment details are confirmed before arrival. Video and voice calls are
-                  not available.</p>
-              </article>
+      <div class="container split">
+        <div class="section-heading-block">
+          <span class="eyebrow">Before You Book</span>
+          <h2 class="section-title" id="guideTitle">Everything you <i>need to know</i></h2>
+        </div>
+        <div class="guide-list">
+          <details class="guide-row" id="services-not-offered">
+            <summary>Services Not Offered</summary>
+            <div class="guide-copy"><span class="eyebrow danger-text">Non-Negotiable</span>
+              <ul class="list">
+                <li class="danger">Unprotected oral (OWO)</li>
+                <li class="danger">Bareback</li>
+                <li class="danger">Rubbing, sliding or genital contact without protection</li>
+                <li class="danger">Greek / anal play and rimming</li>
+                <li class="danger">Golden showers and scat fetishes</li>
+                <li class="danger">Spitting</li>
+                <li class="danger">Rough or aggressive play</li>
+                <li class="danger">Fingering, fisting and toys</li>
+                <li class="danger">Threesomes / couples</li>
+                <li class="danger">Same-sex (FH and oral)</li>
+              </ul>
             </div>
-          </div>
-        </details>
-        <details class="guide-row" id="payment">
-          <summary>Payment Details</summary>
-          <div class="guide-copy">
-            <ul class="list">
-              <li>Cash or instant EFT / PayShap accepted.</li>
-              <li>Payment is required before the session begins.</li>
-              <li class="danger">Appointments may be cancelled without refund if you are disrespectful, disregard the
-                stated rules and boundaries, or provide false booking information.</li>
-            </ul>
-          </div>
-        </details>
-        <details class="guide-row" id="booking-policies">
-          <summary>Booking Policies</summary>
-          <div class="guide-copy">
-            <p>Requests remain pending until accepted and confirmed on WhatsApp.</p>
-            <p> A cancelled booking may be rescheduled to the next suitable available time by prior arrangement. Late
-              arrival may shorten the appointment so that later bookings are not delayed.</p><a
-              href="booking-terms.html">Read the booking terms →</a>
-          </div>
-        </details>
+          </details>
+          <details class="guide-row" id="before-you-book">
+            <summary>Before You Book</summary>
+            <div class="guide-copy">
+              <p class="muted">A clear summary of privacy, communication, health, parking and appointment expectations.
+              </p>
+              <div class="before-grid">
+                <article class="before-card card">
+                  <h3>Private &amp; Appointment Only</h3>
+                  <p>All visits must be arranged in advance. The exact address is shared only after the booking is
+                    confirmed.</p>
+                </article>
+                <article class="before-card card">
+                  <h3>Secure Parking</h3>
+                  <p>Secure, private parking is available for scheduled clients.</p>
+                </article>
+                <article class="before-card card">
+                  <h3>WhatsApp Communication</h3>
+                  <p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and
+                    international numbers cannot be answered. Voice and video calls are unavailable. This is a drug-free
+                    space.</p>
+                </article>
+                <article class="before-card card">
+                  <h3>Health &amp; Hygiene</h3>
+                  <p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell,
+                    and note that this is a drug-free zone.</p>
+                </article>
+                <article class="before-card card">
+                  <h3>Respectful Boundaries</h3>
+                  <p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated
+                    rules will end the appointment.</p>
+                </article>
+                <article class="before-card card">
+                  <h3>Clear Booking Details</h3>
+                  <p>Rates, expectations, and appointment details are confirmed before arrival. Video and voice calls are
+                    not available.</p>
+                </article>
+              </div>
+            </div>
+          </details>
+          <details class="guide-row" id="payment">
+            <summary>Payment Details</summary>
+            <div class="guide-copy">
+              <ul class="list">
+                <li>Cash or instant EFT / PayShap accepted.</li>
+                <li>Payment is required before the session begins.</li>
+                <li class="danger">Appointments may be cancelled without refund if you are disrespectful, disregard the
+                  stated rules and boundaries, or provide false booking information.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="guide-row" id="booking-policies">
+            <summary>Booking Policies</summary>
+            <div class="guide-copy">
+              <p>Requests remain pending until accepted and confirmed on WhatsApp.</p>
+              <p> A cancelled booking may be rescheduled to the next suitable available time by prior arrangement. Late
+                arrival may shorten the appointment so that later bookings are not delayed.</p><a
+                href="booking-terms.html">Read the booking terms →</a>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
     <section class="section booking-section" id="booking">
       <div class="container booking-layout">
         <div class="booking-heading">
           <span class="eyebrow">Book an Appointment</span>
-          <h2 class="section-title">Choose Your Appointment</h2>
+          <h2 class="section-title">Choose Your <i>Appointment</i></h2>
           <p class="section-intro">Fill out all fields below, then tap "Continue to WhatsApp".</p>
         </div>
         <form class="form-card card booking-wizard" data-whatsapp-form novalidate>
@@ -312,189 +313,190 @@
             <li data-progress-step="3"><span>3</span><b>Date &amp; time</b></li>
             <li data-progress-step="4"><span>4</span><b>Confirm</b></li>
           </ol>
-          <div class="live-choice" id="liveChoice" role="status" hidden><span id="liveService"></span><strong
-              id="livePrice"></strong></div>
-          <section class="booking-step-panel" data-booking-step="1" aria-labelledby="bookingStep1Title">
-            <div class="booking-step-heading">
-              <span class="booking-step-kicker">Step 1 of 4</span>
-              <h3 id="bookingStep1Title">About you</h3>
-              <p>Enter your contact details so I know who the appointment request is from.</p>
-            </div>
-            <div class="step-grid">
-              <div class="field">
-                <label for="name">Your name <span aria-hidden="true">*</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-                <small class="field-help" id="nameHelp">Please use the name you would like me to recognise your booking
-                  by.</small>
+          <div class="booking-content">
+            <div class="live-choice" id="liveChoice" role="status" hidden><span id="liveService"></span><strong
+                id="livePrice"></strong></div>
+            <section class="booking-step-panel" data-booking-step="1" aria-labelledby="bookingStep1Title">
+              <div class="booking-step-heading">
+                <span class="booking-step-kicker">Step 1 of 4</span>
+                <h3 id="bookingStep1Title">About you</h3>
+                <p>Enter your contact details so I know who the appointment request is from.</p>
               </div>
-              <div class="field">
-                <label for="phone">WhatsApp number <span aria-hidden="true">*</span></label>
-                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                  placeholder="Your mobile number" required>
-                <small class="field-help" id="phoneHelp">Used only for your booking request and confirmation.</small>
-              </div>
-              <div class="field full">
-                <span class="field-label">Have you booked with me before? <span aria-hidden="true">*</span></span>
-                <select id="clientType" name="clientType" class="form-hidden-select" tabindex="-1" aria-hidden="true">
-                  <option value="">Choose client type</option>
-                  <option value="new">New client</option>
-                  <option value="returning">Returning client</option>
-                </select>
-                <div class="choice-pill-group" role="radiogroup" aria-label="Have you booked with me before?">
-                  <button type="button" class="choice-pill" data-client-type="new" role="radio" aria-checked="false">New
-                    client</button>
-                  <button type="button" class="choice-pill" data-client-type="returning" role="radio"
-                    aria-checked="false">Returning client</button>
+              <div class="step-grid">
+                <div class="field">
+                  <label for="name">Your name <span aria-hidden="true">*</span></label>
+                  <input id="name" name="name" type="text" autocomplete="name" required>
+                  <small class="field-help" id="nameHelp">Please use the name you would like me to recognise your booking
+                    by.</small>
                 </div>
-                <small class="field-help" id="clientTypeHelp">Choose your client type.</small>
-              </div>
-            </div>
-            <div class="booking-step-actions booking-step-actions-end">
-              <button type="button" class="btn btn-gold" data-next-step="2">Continue to Services</button>
-            </div>
-          </section>
-          <section class="booking-step-panel" data-booking-step="2" aria-labelledby="bookingStep2Title" hidden>
-            <div class="booking-step-heading">
-              <span class="booking-step-kicker">Step 2 of 4</span>
-              <h3 id="bookingStep2Title">Choose your service</h3>
-              <p>Select the appointment length and price that suits you.</p>
-            </div>
-            <select id="service" name="service" class="form-hidden-select" tabindex="-1" aria-hidden="true">
-              <option value="">Choose a service</option>
-              <option value="massage-60" data-title="Sensual Massage" data-duration="60" data-price="1100">Sensual
-                Massage · 1 Hour · R1100</option>
-              <option value="massage-90" data-title="Sensual Massage" data-duration="90" data-price="1500">Sensual
-                Massage · 90 Minutes · R1500</option>
-              <option value="gfe-60" data-title="GFE Session" data-duration="60" data-price="1500">GFE Session · 1 Hour
-                · R1500</option>
-              <option value="gfe-90" data-title="GFE Session" data-duration="90" data-price="2000">GFE Session · 90
-                Minutes · R2000</option>
-
-            </select>
-            <div class="service-choice-grid" role="radiogroup" aria-label="Choose a service">
-              <button type="button" class="booking-service-choice" data-service-value="massage-60" role="radio"
-                aria-checked="false"><span>Sensual Massage</span><small>1 Hour</small><strong>R1100</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="massage-90" role="radio"
-                aria-checked="false"><span>Sensual Massage</span><small>90
-                  Minutes</small><strong>R1500</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="gfe-60" role="radio"
-                aria-checked="false"><span>GFE Session</span><small>1 Hour</small><strong>R1500</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="gfe-90" role="radio"
-                aria-checked="false"><span>GFE Session</span><small>90 Minutes</small><strong>R2000</strong></button>
-
-            </div>
-            <small class="field-help booking-choice-help" id="serviceHelp">Choose one service to continue.</small>
-            <div class="booking-step-actions">
-              <button type="button" class="btn btn-outline" data-back-step="1">Back</button>
-              <button type="button" class="btn btn-gold" data-next-step="3">Choose Date &amp; Time</button>
-            </div>
-          </section>
-          <section class="booking-step-panel" data-booking-step="3" aria-labelledby="bookingStep3Title" hidden>
-            <div class="booking-step-heading">
-              <span class="booking-step-kicker">Step 3 of 4</span>
-              <h3 id="bookingStep3Title">Choose your appointment</h3>
-              <p>Only start times that fit your selected service before closing are shown.</p>
-            </div>
-            <div class="field next-available-card" id="nextAvailableCard" hidden>
-              <div>
-                <span class="next-available-label">Next available</span>
-                <strong id="nextAvailableText">Checking availability…</strong>
-              </div>
-              <button id="nextAvailableBtn" class="btn btn-outline" type="button">Choose This Time</button>
-            </div>
-            <div class="field booking-date-field">
-              <label for="dateDisplay">Appointment date <span aria-hidden="true">*</span></label>
-              <input id="dateDisplay" class="calendar-date-value" type="text" readonly aria-describedby="dateHelp"
-                placeholder="Choose a date from the calendar below">
-              <input id="date" name="date" type="hidden">
-              <small class="field-help" id="dateHelp">Choose a highlighted date. Any important availability notice will
-                appear here.</small>
-              <div class="selected-date-notice" id="selectedDateNotice" role="status" aria-live="polite" hidden>
-                <strong id="selectedDateNoticeTitle"></strong>
-                <span id="selectedDateNoticeText"></span>
-              </div>
-              <div class="booking-calendar" id="bookingCalendar" aria-label="Appointment availability calendar">
-                <div class="calendar-toolbar">
-                  <button class="calendar-nav" id="calendarPrev" type="button" aria-label="Previous month">‹</button>
-                  <div>
-                    <strong id="calendarMonthLabel">Loading calendar…</strong>
-                    <span class="calendar-sync" id="calendarSync" data-state="loading" role="status"
-                      aria-live="polite">Checking availability…</span>
+                <div class="field">
+                  <label for="phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                    placeholder="Your mobile number" required>
+                  <small class="field-help" id="phoneHelp">Used only for your booking request and confirmation.</small>
+                </div>
+                <div class="field full">
+                  <span class="field-label">Have you booked with me before? <span aria-hidden="true">*</span></span>
+                  <select id="clientType" name="clientType" class="form-hidden-select" tabindex="-1" aria-hidden="true">
+                    <option value="">Choose client type</option>
+                    <option value="new">New client</option>
+                    <option value="returning">Returning client</option>
+                  </select>
+                  <div class="choice-pill-group" role="radiogroup" aria-label="Have you booked with me before?">
+                    <button type="button" class="choice-pill" data-client-type="new" role="radio" aria-checked="false">New
+                      client</button>
+                    <button type="button" class="choice-pill" data-client-type="returning" role="radio"
+                      aria-checked="false">Returning client</button>
                   </div>
-                  <button class="calendar-nav" id="calendarNext" type="button" aria-label="Next month">›</button>
-                </div>
-                <div class="calendar-weekdays" aria-hidden="true">
-                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-                </div>
-                <div class="calendar-days" id="calendarDays" role="grid" aria-labelledby="calendarMonthLabel"></div>
-                <div id="dailyLocationNotice" class="daily-location-notice" aria-live="polite" hidden></div>
-                <div class="calendar-legend" aria-label="Calendar availability legend">
-                  <span><i class="legend-dot available"></i>Available</span>
-                  <span><i class="legend-dot partial"></i>Limited</span>
-                  <span><i class="legend-dot blocked"></i>Unavailable</span>
-                  <span><i class="legend-note-marker">!</i>Notice</span>
+                  <small class="field-help" id="clientTypeHelp">Choose your client type.</small>
                 </div>
               </div>
-            </div>
-            <div class="field">
-              <label>Appointment time <span aria-hidden="true">*</span></label>
-              <input id="time" name="time" type="hidden" value="">
-              <div id="timeButtons" class="time-button-grid" role="radiogroup" aria-describedby="timeHelp"
-                aria-label="Available appointment times">
-                <p class="time-placeholder">Choose an available date first.</p>
+              <div class="booking-step-actions booking-step-actions-end">
+                <button type="button" class="btn btn-gold" data-next-step="2">Continue to Services</button>
               </div>
-              <small class="field-help" id="timeHelp">Choose one of the available start times above.</small>
-            </div>
-            <div class="booking-step-actions">
-              <button type="button" class="btn btn-outline" data-back-step="2">Back</button>
-              <button type="button" class="btn btn-gold" data-next-step="4">Review Booking</button>
-            </div>
-          </section>
-          <section class="booking-step-panel" data-booking-step="4" aria-labelledby="bookingStep4Title" hidden>
-            <div class="booking-step-heading">
-              <span class="booking-step-kicker">Step 4 of 4</span>
-              <h3 id="bookingStep4Title">Review your booking</h3>
-              <p>Check the details below, then send your appointment request.</p>
-            </div>
-            <div class="price-summary booking-review" aria-live="polite" aria-labelledby="priceSummaryTitle">
-              <div class="booking-review-heading">
-                <span>Selected appointment</span>
-                <h3 id="priceSummaryTitle"><span id="summaryServiceTitle">Choose a service</span></h3>
-                <p id="summaryAppointment">Choose a date and time</p>
+            </section>
+            <section class="booking-step-panel" data-booking-step="2" aria-labelledby="bookingStep2Title" hidden>
+              <div class="booking-step-heading">
+                <span class="booking-step-kicker">Step 2 of 4</span>
+                <h3 id="bookingStep2Title">Choose your service</h3>
+                <p>Select the appointment length and price that suits you.</p>
               </div>
-              <div class="summary-row"><span>Client</span><strong id="reviewName"></strong></div>
-              <div class="summary-row"><span>WhatsApp</span><strong id="reviewNumber"></strong></div>
-              <div class="summary-row"><span>Service</span><strong id="basePrice">—</strong></div>
-              <div class="summary-row summary-total"><span>Total</span><strong id="totalPrice">—</strong></div>
-            </div>
-            <div class="field booking-notes-field">
-              <label for="message">Anything I should know? <span class="optional">(optional)</span></label>
-              <textarea id="message" name="message" rows="3"
-                placeholder="Add a short note or question if needed…"></textarea>
-            </div>
-            <div class="field">
-              <label class="terms-check" for="termsAgreement">
-                <input id="termsAgreement" name="termsAgreement" type="checkbox">
-                <span>I have read and agree to the <a href="booking-terms.html" target="_blank" rel="noopener">Booking
-                    Terms</a>, including the cancellation and conduct rules. <span aria-hidden="true">*</span></span>
-              </label>
-              <small class="field-help" id="termsHelp">Please agree to the booking terms before sending your
-                request.</small>
-            </div>
-            <p class="privacy-consent">Send your request in WhatsApp to complete this step. Your appointment is
-              confirmed with you on WhatsApp. See the <a href="privacy-policy.html" target="_blank"
-                rel="noopener">Privacy Policy</a>.</p>
-            <div class="booking-step-actions booking-final-actions">
-              <button type="button" class="btn btn-outline" data-back-step="3">Back</button>
-              <button type="submit" class="btn btn-gold form-submit">Continue to WhatsApp</button>
-            </div>
-            <p class="whatsapp-note" id="whatsapp-note" role="status">You’ll continue to WhatsApp to send the request.
-            </p>
-          </section>
+              <select id="service" name="service" class="form-hidden-select" tabindex="-1" aria-hidden="true">
+                <option value="">Choose a service</option>
+                <option value="massage-60" data-title="Sensual Massage" data-duration="60" data-price="1100">Sensual
+                  Massage · 1 Hour · R1100</option>
+                <option value="massage-90" data-title="Sensual Massage" data-duration="90" data-price="1500">Sensual
+                  Massage · 90 Minutes · R1500</option>
+                <option value="gfe-60" data-title="GFE Session" data-duration="60" data-price="1500">GFE Session · 1 Hour
+                  · R1500</option>
+                <option value="gfe-90" data-title="GFE Session" data-duration="90" data-price="2000">GFE Session · 90
+                  Minutes · R2000</option>
+
+              </select>
+              <div class="service-choice-grid" role="radiogroup" aria-label="Choose a service">
+                <button type="button" class="booking-service-choice" data-service-value="massage-60" role="radio"
+                  aria-checked="false"><span>Sensual Massage</span><small>1 Hour</small><strong>R1100</strong></button>
+                <button type="button" class="booking-service-choice" data-service-value="massage-90" role="radio"
+                  aria-checked="false"><span>Sensual Massage</span><small>90
+                    Minutes</small><strong>R1500</strong></button>
+                <button type="button" class="booking-service-choice" data-service-value="gfe-60" role="radio"
+                  aria-checked="false"><span>GFE Session</span><small>1 Hour</small><strong>R1500</strong></button>
+                <button type="button" class="booking-service-choice" data-service-value="gfe-90" role="radio"
+                  aria-checked="false"><span>GFE Session</span><small>90 Minutes</small><strong>R2000</strong></button>
+
+              </div>
+              <small class="field-help booking-choice-help" id="serviceHelp">Choose one service to continue.</small>
+              <div class="booking-step-actions">
+                <button type="button" class="btn btn-outline" data-back-step="1">Back</button>
+                <button type="button" class="btn btn-gold" data-next-step="3">Choose Date &amp; Time</button>
+              </div>
+            </section>
+            <section class="booking-step-panel" data-booking-step="3" aria-labelledby="bookingStep3Title" hidden>
+              <div class="booking-step-heading">
+                <span class="booking-step-kicker">Step 3 of 4</span>
+                <h3 id="bookingStep3Title">Choose your appointment</h3>
+                <p>Only start times that fit your selected service before closing are shown.</p>
+              </div>
+              <div class="field next-available-card" id="nextAvailableCard" hidden>
+                <div>
+                  <span class="next-available-label">Next available</span>
+                  <strong id="nextAvailableText">Checking availability…</strong>
+                </div>
+                <button id="nextAvailableBtn" class="btn btn-outline" type="button">Choose This Time</button>
+              </div>
+              <div class="field booking-date-field">
+                <label for="dateDisplay">Appointment date <span aria-hidden="true">*</span></label>
+                <input id="dateDisplay" class="calendar-date-value" type="text" readonly aria-describedby="dateHelp"
+                  placeholder="Choose a date from the calendar below">
+                <input id="date" name="date" type="hidden">
+                <small class="field-help" id="dateHelp">Choose a highlighted date. Any important availability notice will
+                  appear here.</small>
+                <div class="selected-date-notice" id="selectedDateNotice" role="status" aria-live="polite" hidden>
+                  <strong id="selectedDateNoticeTitle"></strong>
+                  <span id="selectedDateNoticeText"></span>
+                </div>
+                <div class="booking-calendar" id="bookingCalendar" aria-label="Appointment availability calendar">
+                  <div class="calendar-toolbar">
+                    <button class="calendar-nav" id="calendarPrev" type="button" aria-label="Previous month">‹</button>
+                    <div>
+                      <strong id="calendarMonthLabel">Loading calendar…</strong>
+                      <span class="calendar-sync" id="calendarSync" data-state="loading" role="status"
+                        aria-live="polite">Checking availability…</span>
+                    </div>
+                    <button class="calendar-nav" id="calendarNext" type="button" aria-label="Next month">›</button>
+                  </div>
+                  <div class="calendar-weekdays" aria-hidden="true">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                  </div>
+                  <div class="calendar-days" id="calendarDays" role="grid" aria-labelledby="calendarMonthLabel"></div>
+                  <div id="dailyLocationNotice" class="daily-location-notice" aria-live="polite" hidden></div>
+                  <div class="calendar-legend" aria-label="Calendar availability legend">
+                    <span><i class="legend-dot available"></i>Available</span>
+                    <span><i class="legend-dot partial"></i>Limited</span>
+                    <span><i class="legend-dot blocked"></i>Unavailable</span>
+                    <span><i class="legend-note-marker">!</i>Notice</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Appointment time <span aria-hidden="true">*</span></label>
+                <input id="time" name="time" type="hidden" value="">
+                <div id="timeButtons" class="time-button-grid" role="radiogroup" aria-describedby="timeHelp"
+                  aria-label="Available appointment times">
+                  <p class="time-placeholder">Choose an available date first.</p>
+                </div>
+                <small class="field-help" id="timeHelp">Choose one of the available start times above.</small>
+              </div>
+              <div class="booking-step-actions">
+                <button type="button" class="btn btn-outline" data-back-step="2">Back</button>
+                <button type="button" class="btn btn-gold" data-next-step="4">Review Booking</button>
+              </div>
+            </section>
+            <section class="booking-step-panel" data-booking-step="4" aria-labelledby="bookingStep4Title" hidden>
+              <div class="booking-step-heading">
+                <span class="booking-step-kicker">Step 4 of 4</span>
+                <h3 id="bookingStep4Title">Review your booking</h3>
+                <p>Check the details below, then send your appointment request.</p>
+              </div>
+              <div class="price-summary booking-review" aria-live="polite" aria-labelledby="priceSummaryTitle">
+                <div class="booking-review-heading">
+                  <span>Selected appointment</span>
+                  <h3 id="priceSummaryTitle"><span id="summaryServiceTitle">Choose a service</span></h3>
+                  <p id="summaryAppointment">Choose a date and time</p>
+                </div>
+                <div class="summary-row"><span>Client</span><strong id="reviewName"></strong></div>
+                <div class="summary-row"><span>WhatsApp</span><strong id="reviewNumber"></strong></div>
+                <div class="summary-row"><span>Service</span><strong id="basePrice">—</strong></div>
+                <div class="summary-row summary-total"><span>Total</span><strong id="totalPrice">—</strong></div>
+              </div>
+              <div class="field booking-notes-field">
+                <label for="message">Anything I should know? <span class="optional">(optional)</span></label>
+                <textarea id="message" name="message" rows="3"
+                  placeholder="Add a short note or question if needed…"></textarea>
+              </div>
+              <div class="field">
+                <label class="terms-check" for="termsAgreement">
+                  <input id="termsAgreement" name="termsAgreement" type="checkbox">
+                  <span>I have read and agree to the <a href="booking-terms.html" target="_blank" rel="noopener">Booking
+                      Terms</a>, including the cancellation and conduct rules. <span aria-hidden="true">*</span></span>
+                </label>
+                <small class="field-help" id="termsHelp">Please agree to the booking terms before sending your
+                  request.</small>
+              </div>
+              <p class="privacy-consent">Send your request in WhatsApp to complete this step. Your appointment is
+                confirmed with you on WhatsApp. See the <a href="privacy-policy.html" target="_blank"
+                  rel="noopener">Privacy Policy</a>.</p>
+              <div class="booking-step-actions booking-final-actions">
+                <button type="button" class="btn btn-outline" data-back-step="3">Back</button>
+                <button type="submit" class="btn btn-gold form-submit">Continue to WhatsApp</button>
+              </div>
+              <p class="whatsapp-note" id="whatsapp-note" role="status">You’ll continue to WhatsApp to send the request.
+              </p>
+            </section>
+          </div>
         </form>
 
-        <p class="closing-message"
-          style="display: block; width: 100%; text-align: center; margin-left: auto; margin-right: auto; font-size: 18px">
+        <p class="closing-message">
           I look forward to hearing from you,<br>
           <strong>Jade</strong><br>
           💜
@@ -503,43 +505,46 @@
       </div>
     </section>
     <section class="section" id="faq">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Frequently Asked Questions</span>
-        <h2 class="section-title">Helpful booking answers</h2>
-        <p class="section-intro">Quick answers to the most common questions before requesting an appointment.</p>
-      </div>
-      <div class="container faq-list">
-        <details class="faq-item card">
-          <summary>How do I confirm an appointment?</summary>
-          <p>Complete the booking form and continue to WhatsApp. Your appointment is confirmed only after it has been
-            accepted.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>Where is the location?</summary>
-          <p><strong>Rosebank, Johannesburg</strong>, conveniently located near the Rosebank Mall.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>What happens if I arrive late?</summary>
-          <p>Late arrival may shorten your appointment so that later bookings are not delayed. Please send a WhatsApp
-            message as soon as possible if you are running late.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>Can I reschedule?</summary>
-          <p>A cancelled booking may be moved to the next suitable available slot by prior arrangement.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>What payment methods are accepted?</summary>
-          <p>Cash, instant EFT and PayShap are accepted. Payment is required before the appointment begins.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>When is the exact address provided?</summary>
-          <p>The exact address is shared only after your appointment has been accepted and confirmed.</p>
-        </details>
+      <div class="container split">
+        <div class="section-heading-block">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title">Helpful <i>booking answers</i></h2>
+          <p class="section-intro">Quick answers to the most common questions before requesting an appointment.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item card">
+            <summary>How do I confirm an appointment?</summary>
+            <p>Complete the booking form and continue to WhatsApp. Your appointment is confirmed only after it has been
+              accepted.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>Where is the location?</summary>
+            <p><strong>Rosebank, Johannesburg</strong>, conveniently located near the Rosebank Mall.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>What happens if I arrive late?</summary>
+            <p>Late arrival may shorten your appointment so that later bookings are not delayed. Please send a WhatsApp
+              message as soon as possible if you are running late.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>Can I reschedule?</summary>
+            <p>A cancelled booking may be moved to the next suitable available slot by prior arrangement.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>What payment methods are accepted?</summary>
+            <p>Cash, instant EFT and PayShap are accepted. Payment is required before the appointment begins.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>When is the exact address provided?</summary>
+            <p>The exact address is shared only after your appointment has been accepted and confirmed.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
   <a href="#hero" id="backToTop" aria-label="Back to the top" title="Back to the top" tabindex="-1">▲</a>
   <footer>
+    <div class="footer-brand" aria-hidden="true"><img src="logo.webp" alt="" width="92" height="92" loading="lazy"></div>
     <nav class="legal-links" id="legal-links" aria-label="Legal information">
       <a href="privacy-policy.html">Privacy Policy</a>
       <span aria-hidden="true">·</span>
