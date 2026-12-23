@@ -143,7 +143,7 @@
   </div>
   <!-- Therapist dashboard -->
   <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card admin-card">
+    <nav id="dock" aria-label="Booking app"><button data-admin-tab="home" id="tab-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/></svg>Home</button><button data-admin-tab="day" id="tab-day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21V21H3ZM3 11H21M8 3V8M16 3V8"/></svg>Calendar</button><button class="manual-launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M4 12H20"/></svg>Add</button><button data-admin-tab="clients" id="tab-clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21Q2 13 9 13T16 21M9 4a4 4 0 1 0 .01 0M16 5Q22 9 16 12M17 14Q22 15 22 21"/></svg>Clients</button><button data-admin-tab="more" id="tab-more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>More<b id="badge"></b></button></nav><div class="modal-card admin-card">
       <div class="admin-top">
         <div>
           <p class="modal-kicker">Therapist Dashboard</p>
@@ -154,17 +154,10 @@
           <button class="modal-close static-close" data-close="adminModal" aria-label="Close">×</button>
         </div>
       </div>
-      <div class="dashboard-tabs" role="tablist" aria-label="Schedule management">
-<button type="button" class="dashboard-tab active" data-admin-tab="day" id="tab-day" aria-controls="panel-day">Schedule</button>
-<button type="button" class="dashboard-tab" data-admin-tab="bookings" id="tab-bookings" aria-controls="panel-bookings">Bookings <span id="pendingCount" class="count-badge">0</span></button>
-<button type="button" class="dashboard-tab" data-admin-tab="clients" id="tab-clients" aria-controls="panel-clients">Clients</button>
-<button type="button" class="dashboard-tab" data-admin-tab="location" id="tab-location" aria-controls="panel-location">Location</button>
-<button type="button" class="dashboard-tab" data-admin-tab="history" id="tab-history" aria-controls="panel-history">History</button>
-<button type="button" class="dashboard-tab" data-admin-tab="settings" id="tab-settings" aria-controls="panel-settings">Settings</button>
-</div>
+      <div id="network" role="status"></div><div id="undo"></div>
+<dialog id="sheet"><form method="dialog"><button class="admin-outline">Close</button></form><div id="sheetBody"></div></dialog>
 <p id="dashboardNotice" role="status"></p>
-<button type="button" class="admin-primary full-button manual-launch" aria-haspopup="dialog">+ Add Booking</button>
-      <dialog id="manualDialog" aria-labelledby="manualHeading">
+<dialog id="manualDialog" aria-labelledby="manualHeading">
 <form id="manualForm">
 <div class="manual-head"><h3 id="manualHeading">Add Booking</h3><button id="manualClose" type="button" class="admin-outline">Close</button></div>
 <label>Appointment date<input type="date" id="manualDate" required></label>
@@ -178,11 +171,14 @@
               </label>
 <label>Service<select id="bookingService"><option>Sensual Massage</option><option>GFE Session</option></select></label>
               <label>Start time<select id="bookingStart" required></select></label><output id="manualRate" aria-live="polite"></output><small id="manualHint"></small>
-              <label>Client name<input id="bookingClient" autocomplete="off" aria-controls="pastClients" maxlength="120" type="text" placeholder="Optional"></label>
-              <div id="pastClients" role="group" aria-label="Returning clients" hidden></div>
-              <label>Client phone<input id="bookingPhone" autocomplete="off" maxlength="60" type="tel" placeholder="Optional"></label>
+              <label>Client name<input id="bookingClient" list="known" autocomplete="off" maxlength="120" type="text" placeholder="Optional"></label>
+              <label>Client phone<input id="bookingPhone" maxlength="60" type="tel" placeholder="Optional"></label>
             </div>
-            <label>Client notes (admin only)<textarea rows="3" maxlength="2000" id="manualNotes"></textarea></label>
+            <datalist id="known"></datalist><div class="range-grid">
+<label>Rate (R)<input type="number" min="0" step="1" value="0" required id="price"></label><label>Discount (R)<input type="number" min="0" step="1" value="0" required id="discount"></label><label>Deposit required (R)<input type="number" min="0" step="1" value="0" required id="due"></label><label>Deposit paid (R)<input type="number" min="0" step="1" value="0" required id="deposit"></label><label>Other payments (R)<input type="number" min="0" step="1" value="0" required id="paid"></label>
+<label>Payment<select id="method"><option>Unrecorded</option><option>Cash</option><option>EFT</option><option>Card</option></select></label>
+<label>Weekly visits, including first<input type="number" id="repeat" min="1" max="26" value="1" required></label></div>
+<output id="finish"></output><label>Client notes (admin only)<textarea rows="3" maxlength="2000" id="manualNotes"></textarea></label>
             <button id="addBookingBtn" class="admin-primary full-button" type="submit">Add Confirmed Booking</button>
             
 <p id="manualStatus" role="status"></p>
@@ -205,7 +201,24 @@
           <div class="date-context"><p class="modal-kicker">Editing</p>
           <h3 id="adminSelectedDateLabel"></h3>
           <div id="autoHoursInfo" class="auto-hours-info"></div></div>
-          <div class="admin-tab-panel" data-admin-panel="day">
+          <section data-admin-panel="home" class="hidden">
+<div id="overview"></div><div class="tiles"><button class="manual-launch">＋ Add booking</button><button id="quickBlock">Block time</button><button data-go="bookings">Pending requests · <span id="pendingCount"></span></button><button data-go="alerts">Notifications <span id="unread"></span></button></div>
+<h3>Available today</h3><div id="free" class="strip"></div><h3>Today's diary</h3><div class="appointment-list" id="diary"></div></section>
+<section data-admin-panel="more" class="hidden"><h3>Manage</h3><div class="tiles"><button data-go="bookings">Bookings</button><button data-go="earnings">Earnings & reports</button><button data-go="alerts">Notifications</button><button data-go="wait">Waiting list</button><button data-go="location">Location</button><button data-go="history">Activity history</button><button data-go="settings">Settings</button></div><h3>On this device</h3><div class="range-grid">
+<label>Appearance<select id="theme"><option>Light</option><option>Dark</option></select></label>
+<label>Text<select id="scale"><option>Normal</option><option>Large</option></select></label>
+<label>Lock after inactivity<select id="lock"><option value="15">15 minutes</option><option value="5">5 minutes</option><option value="30">30 minutes</option></select></label></div></section>
+<section data-admin-panel="earnings" class="hidden"><section id="bookingReport" aria-label="Booking totals"></section><div id="finance"></div>
+<div class="range-grid"><label>Daily booking goal<input type="number" min="0" id="daily"></label><label>Monthly booking goal<input type="number" min="0" id="monthly"></label></div>
+<h3>Private CSV downloads</h3><div class="tiles"><button id="reportCsv">Selected month</button><button id="allCsv">All bookings</button><button id="clientsCsv">Client records</button></div></section>
+<section data-admin-panel="alerts" class="hidden"><h3>Notifications</h3><button class="admin-outline" data-go="settings">Background push status & tones</button>
+<p>These reminders run on this device while the dashboard is open. Background push covers new requests.</p>
+<label>Appointment reminder<select id="lead"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+<label><input type="checkbox" id="morning"> Morning summary from 07h00</label>
+<label><input type="checkbox" id="late"> Requests waiting 30 minutes</label>
+<h3>Alert history</h3><button id="readAll" class="admin-outline">Mark all read</button><div id="alertsLog"></div></section>
+<section data-admin-panel="wait" class="hidden"><h3>Waiting list</h3><form id="waitForm"><label>Name<input required id="waitName" maxlength="120"></label><label>Phone<input required type="tel" id="waitPhone"></label><label>Preferred date or service<input id="waitPref"></label><button class="admin-primary">Add to waiting list</button></form><div id="waiting"></div></section>
+<div class="admin-tab-panel" data-admin-panel="day"><div id="views" class="strip"><button data-view="day">Day</button><button data-view="week">Week</button><button data-view="month">Month</button><button id="now">Today</button></div><div id="week"></div><div id="times" class="strip"></div><div id="dayAppointments" class="appointment-list"></div><h3>Hours & availability</h3>
             <label class="switch-row">
               <span><strong>Block entire date</strong><small>No appointment times will be available.</small></span>
               <input id="blockWholeDay" type="checkbox">
@@ -271,8 +284,8 @@
             <label>Public reason <span class="optional">(optional)</span><input id="manualBlockNote" type="text" placeholder="e.g. Unavailable for a private appointment"></label>
             <button id="addManualBlockBtn" class="admin-outline full-button" type="button">Add Time Block</button>
             <div class="admin-divider"></div>
-            <div class="manage-heading"><strong>Appointments &amp; Blocks on This Date</strong><small>Confirmed ranges reserve the full appointment plus buffer.</small></div>
-            <div id="dayAppointments" class="appointment-list"></div>
+            
+            
             <div class="admin-divider"></div>
             <div class="copy-block">
               <div class="manage-heading"><strong>Copy Availability</strong><small>Copy this date's manual hours, blocks and public notice.</small></div>
@@ -297,7 +310,7 @@
             <div id="pendingRequests" class="appointment-list"></div>
             <div class="admin-divider"></div>
             <div class="manage-heading"><strong>Upcoming Confirmed Appointments</strong><small>Client details stay private in the admin dashboard.</small></div>
-            <div id="upcomingAppointments" class="appointment-list"></div><section id="bookingReport" aria-label="Booking totals"></section>
+            <div id="upcomingAppointments" class="appointment-list"></div>
           </div>
           <div class="admin-tab-panel hidden" data-admin-panel="clients" id="clientPanel">
 <h3>Client history &amp; notes</h3>

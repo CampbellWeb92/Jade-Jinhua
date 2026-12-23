@@ -1299,10 +1299,47 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
 #toneFeedback:empty{display:none}
 @media(max-width:390px){.tone-pick{grid-template-columns:1fr}}
 
-a.client-chat {color:#116846;text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere}
-#clientResults .client-entry {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.client-entry button {flex:1 1 145px;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer;overflow-wrap:anywhere;min-height:44px}
-.client-entry a {padding:10px 0}
-#pastClients:not([hidden]) {grid-column:1/-1;display:grid;max-height:170px;overflow:auto;border:1px solid #baabc6;border-radius:10px}
-#pastClients button {background:#faf7fc;color:#35154c;border:none;border-bottom:1px solid #e6dfec;padding:10px;text-align:left;overflow-wrap:anywhere}
-#pastClients button:is(:focus,:hover) {background:#ede4f5}
+#adminModal{--plum:#48205d;--pale:#f4eef9;--ink:#35243e;--paper:#fffdff;--line:#e3d7eb}
+#adminModal .admin-card{padding-bottom:calc(108px + env(safe-area-inset-bottom))!important;background:var(--pale)!important;color:var(--ink);scroll-padding-bottom:110px}
+#adminModal #dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,780px);background:var(--paper);box-shadow:0 -4px 30px #27063a1c;z-index:3000;padding:6px 5px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+#dock button{display:grid;justify-items:center;gap:3px;padding:7px 0;background:transparent;color:var(--ink);border:0;border-radius:16px;position:relative;font:600 12px system-ui}
+#dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#dock .active{background:var(--pale)}#dock .manual-launch,.tiles button:first-child{background:#56236b;color:white}
+#badge:not(:empty){position:absolute;top:1px;right:10%;background:#9e3764;color:white;padding:2px 5px;border-radius:12px}
+#workspaceGrid[data-view=day]:is([data-mode=week],[data-mode=day]){grid-template-columns:1fr!important}
+#workspaceGrid[data-view=day]:is([data-mode=week],[data-mode=day]) .admin-calendar{display:none!important}
+#adminModal .manage-panel,#sheet{background:var(--paper)!important;color:var(--ink);min-width:0}
+#adminModal .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 24px}
+.tiles button,#views button,#sheetBody a{border:1px solid var(--line);border-radius:15px;padding:12px 6px;color:var(--ink);background:var(--pale);font-weight:650}
+#adminModal button{min-height:44px;cursor:pointer}
+#overview{background:linear-gradient(115deg,#331444,#6f4183);padding:20px;border-radius:20px}
+#adminModal #overview *{color:white!important;margin:5px 0;line-height:1.45}
+#adminModal .strip{display:flex;overflow-x:auto;gap:6px;padding:8px 0 18px}
+#adminModal .strip button{flex:0 0 auto;width:auto!important;white-space:nowrap;padding:8px 13px}
+#adminModal .appointment-card,#waiting article{margin:10px 0;padding:15px;border-radius:17px;box-shadow:0 4px 16px #4523530d;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--mark,#74727c);overflow-wrap:anywhere}
+[data-status=pending]{--mark:#c96a08}[data-status=confirmed]{--mark:#14754b}[data-status=completed]{--mark:#225ea9}[data-status=cancelled],[data-status=no-show]{--mark:#b1263e}[data-status=rescheduled]{--mark:#8543a6}
+#adminModal .appointment-card .status-pill{background:var(--mark,#666)!important;color:white!important;text-transform:capitalize}
+#adminModal .appointment-actions{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;grid-column:1/-1;gap:6px}
+#adminModal .appointment-actions button{flex:none;width:auto!important;white-space:nowrap}
+#sheet{width:min(430px,94%);border:0;border-radius:20px;max-height:88dvh}#sheetBody a{display:block;text-align:center;margin:7px}
+#week button:nth-child(n+3){display:block;width:100%;margin:4px 0}#week button.chosen{outline:2px solid #985ba5}
+#finance b{float:right}#finance progress{accent-color:#9355ad;width:48%}#finance p,#alertsLog p{padding:9px;border-bottom:1px solid var(--line)}
+#adminModal [data-admin-panel]:not(.hidden){animation:arrive .2s ease-out}
+@keyframes arrive{from{opacity:.35}to{opacity:1}}
+#network:not(:empty),#undo:not(:empty){position:sticky;top:64px;background:#ffeac6;color:#462040;text-align:center;z-index:300}
+#adminModal.large :is(p,small,button,label,select,textarea,input,span,strong){font-size:18px!important;line-height:1.4!important}
+#adminModal.large #dock button{font-size:14px!important}
+#adminModal.night{--pale:#30203e;--ink:#faf0ff;--paper:#201529;--line:#574461;color-scheme:dark}
+#adminModal.night :is(.admin-top,.admin-calendar,dialog,article,.client-entry,select,input,textarea,button,.period-card,.admin-tab-panel>div,.date-context,.auto-hours-info,#bookingReport,.calendar-day){background-color:var(--paper)!important;background-image:none!important;border-color:var(--line)!important}
+#adminModal.night :is(h2,h3,p,small,strong,span,button,label,input,select,textarea,div,td,th){color:var(--ink)!important}
+#adminModal.night button:is(.active,.selected,.admin-primary,.manual-launch){background:#693980!important}
+#adminModal #workspaceGrid .tiles .manual-launch{display:block!important;margin:0;width:auto}
+#adminModal #workspaceGrid .tiles button{min-width:0;overflow-wrap:anywhere}
+#adminModal #workspaceGrid .manage-panel{max-width:100%;overflow-wrap:anywhere}
+#adminModal #workspaceGrid .appointment-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important}
+#adminModal .appointment-actions button{min-height:44px!important}
+#adminModal #undo:not(:empty){position:fixed;top:auto;bottom:95px;left:50%;transform:translateX(-50%);border-radius:14px;z-index:4000}
+#adminModal.night :is(.range-grid,.switch-row,.alert-settings-card,.manual-head,.client-entry,.period-grid,.manage-heading,.admin-calendar-header,.admin-actions,.report-controls,.admin-slot,.holiday-block,.copy-block,.admin-button-row,.admin-divider,.alert-settings-actions,.admin-top,.period-status){background:var(--paper)!important}
+#adminModal.night #bookingReport *{background:var(--paper)!important;color:white!important}
+#adminModal #sheetBody label{display:grid;margin:12px 0}
+#sheetBody input,#sheetBody select{min-height:44px;font-size:16px}
