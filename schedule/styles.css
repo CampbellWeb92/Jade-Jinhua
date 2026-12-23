@@ -1316,14 +1316,14 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
 #adminModal #overview *{color:white!important;margin:5px 0;line-height:1.45}
 #adminModal .strip{display:flex;overflow-x:auto;gap:6px;padding:8px 0 18px}
 #adminModal .strip button{flex:0 0 auto;width:auto!important;white-space:nowrap;padding:8px 13px}
-#adminModal .appointment-card,#waiting article{margin:10px 0;padding:15px;border-radius:17px;box-shadow:0 4px 16px #4523530d;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--mark,#74727c);overflow-wrap:anywhere}
+#adminModal .appointment-card{margin:10px 0;padding:15px;border-radius:17px;box-shadow:0 4px 16px #4523530d;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--mark,#74727c);overflow-wrap:anywhere}
 [data-status=pending]{--mark:#c96a08}[data-status=confirmed]{--mark:#14754b}[data-status=completed]{--mark:#225ea9}[data-status=cancelled],[data-status=no-show]{--mark:#b1263e}[data-status=rescheduled]{--mark:#8543a6}
 #adminModal .appointment-card .status-pill{background:var(--mark,#666)!important;color:white!important;text-transform:capitalize}
 #adminModal .appointment-actions{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;grid-column:1/-1;gap:6px}
 #adminModal .appointment-actions button{flex:none;width:auto!important;white-space:nowrap}
 #sheet{width:min(430px,94%);border:0;border-radius:20px;max-height:88dvh}#sheetBody a{display:block;text-align:center;margin:7px}
 #week button:nth-child(n+3){display:block;width:100%;margin:4px 0}#week button.chosen{outline:2px solid #985ba5}
-#finance b{float:right}#finance progress{accent-color:#9355ad;width:48%}#finance p,#alertsLog p{padding:9px;border-bottom:1px solid var(--line)}
+#alertsLog p{padding:9px;border-bottom:1px solid var(--line)}
 #adminModal [data-admin-panel]:not(.hidden){animation:arrive .2s ease-out}
 @keyframes arrive{from{opacity:.35}to{opacity:1}}
 #network:not(:empty),#undo:not(:empty){position:sticky;top:64px;background:#ffeac6;color:#462040;text-align:center;z-index:300}

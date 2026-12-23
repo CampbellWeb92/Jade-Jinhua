@@ -86,7 +86,7 @@
         </div>
       </aside>
     </section>
-   
+ 
     <div class="website-link">
       <a class="contact-button website-button" href="../index.html">
         <span class="globe-mark" aria-hidden="true">◎</span>
@@ -150,13 +150,11 @@
                 <select id="bookingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option></select>
               </label>
 <label>Service<select id="bookingService"><option>Sensual Massage</option><option>GFE Session</option></select></label>
-              <label>Start time<select id="bookingStart" required></select></label><output id="manualRate" aria-live="polite"></output><small id="manualHint"></small>
+              <label>Start time<select id="bookingStart" required></select></label><small id="manualHint"></small>
               <label>Client name<input id="bookingClient" list="known" autocomplete="off" maxlength="120" type="text" placeholder="Optional"></label>
               <label>Client phone<input id="bookingPhone" maxlength="60" type="tel" placeholder="Optional"></label>
             </div>
             <datalist id="known"></datalist><div class="range-grid">
-<label>Rate (R)<input type="number" min="0" step="1" value="0" required id="price"></label><label>Discount (R)<input type="number" min="0" step="1" value="0" required id="discount"></label><label>Deposit required (R)<input type="number" min="0" step="1" value="0" required id="due"></label><label>Deposit paid (R)<input type="number" min="0" step="1" value="0" required id="deposit"></label><label>Other payments (R)<input type="number" min="0" step="1" value="0" required id="paid"></label>
-<label>Payment<select id="method"><option>Unrecorded</option><option>Cash</option><option>EFT</option><option>Card</option></select></label>
 <label>Weekly visits, including first<input type="number" id="repeat" min="1" max="26" value="1" required></label></div>
 <output id="finish"></output><label>Client notes (admin only)<textarea rows="3" maxlength="2000" id="manualNotes"></textarea></label>
             <button id="addBookingBtn" class="admin-primary full-button" type="submit">Add Confirmed Booking</button>
@@ -184,20 +182,18 @@
           <section data-admin-panel="home" class="hidden">
 <div id="overview"></div><div class="tiles"><button class="manual-launch">＋ Add booking</button><button id="quickBlock">Block time</button><button data-go="bookings">Pending requests · <span id="pendingCount"></span></button><button data-go="alerts">Notifications <span id="unread"></span></button></div>
 <h3>Available today</h3><div id="free" class="strip"></div><h3>Today's diary</h3><div class="appointment-list" id="diary"></div></section>
-<section data-admin-panel="more" class="hidden"><h3>Manage</h3><div class="tiles"><button data-go="bookings">Bookings</button><button data-go="earnings">Earnings & reports</button><button data-go="alerts">Notifications</button><button data-go="wait">Waiting list</button><button data-go="location">Location</button><button data-go="history">Activity history</button><button data-go="settings">Settings</button></div><h3>On this device</h3><div class="range-grid">
+<section data-admin-panel="more" class="hidden"><h3>Manage</h3><div class="tiles"><button data-go="bookings">Bookings</button><button data-go="totals">Booking totals</button><button data-go="alerts">Notifications</button><button data-go="location">Location</button><button data-go="history">Activity history</button><button data-go="settings">Settings</button></div><h3>On this device</h3><div class="range-grid">
 <label>Appearance<select id="theme"><option>Light</option><option>Dark</option></select></label>
 <label>Text<select id="scale"><option>Normal</option><option>Large</option></select></label>
 <label>Lock after inactivity<select id="lock"><option value="15">15 minutes</option><option value="5">5 minutes</option><option value="30">30 minutes</option></select></label></div></section>
-<section data-admin-panel="earnings" class="hidden"><section id="bookingReport" aria-label="Booking totals"></section><div id="finance"></div>
-<div class="range-grid"><label>Daily booking goal<input type="number" min="0" id="daily"></label><label>Monthly booking goal<input type="number" min="0" id="monthly"></label></div>
-<h3>Private CSV downloads</h3><div class="tiles"><button id="reportCsv">Selected month</button><button id="allCsv">All bookings</button><button id="clientsCsv">Client records</button></div></section>
+<section data-admin-panel="totals" class="hidden"><section id="bookingReport" aria-label="Booking totals"></section><h3>Private CSV downloads</h3><div class="tiles"><button id="reportCsv">Selected month</button><button id="allCsv">All bookings</button><button id="clientsCsv">Client records</button></div></section>
 <section data-admin-panel="alerts" class="hidden"><h3>Notifications</h3><button class="admin-outline" data-go="settings">Background push status & tones</button>
 <p>These reminders run on this device while the dashboard is open. Background push covers new requests.</p>
 <label>Appointment reminder<select id="lead"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
 <label><input type="checkbox" id="morning"> Morning summary from 07h00</label>
 <label><input type="checkbox" id="late"> Requests waiting 30 minutes</label>
 <h3>Alert history</h3><button id="readAll" class="admin-outline">Mark all read</button><div id="alertsLog"></div></section>
-<section data-admin-panel="wait" class="hidden"><h3>Waiting list</h3><form id="waitForm"><label>Name<input required id="waitName" maxlength="120"></label><label>Phone<input required type="tel" id="waitPhone"></label><label>Preferred date or service<input id="waitPref"></label><button class="admin-primary">Add to waiting list</button></form><div id="waiting"></div></section>
+
 <div class="admin-tab-panel" data-admin-panel="day"><div id="views" class="strip"><button data-view="day">Day</button><button data-view="week">Week</button><button data-view="month">Month</button><button id="now">Today</button></div><div id="week"></div><div id="times" class="strip"></div><div id="dayAppointments" class="appointment-list"></div><h3>Hours & availability</h3>
             <label class="switch-row">
               <span><strong>Block entire date</strong><small>No appointment times will be available.</small></span>
