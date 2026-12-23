@@ -1303,3 +1303,24 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
 #manualDialog #addBookingBtn{margin-top:14px;width:100%;background:#35154c;color:white}
 #manualDialog #addBookingBtn:disabled{opacity:.55}
 @media(max-width:480px){#manualDialog .range-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+#adminModal .dashboard-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;position:sticky!important;top:0!important;background:#f6f3f9;box-shadow:0 4px 12px #38145112;gap:4px!important;padding:5px!important;margin:10px 0!important;z-index:60!important}
+#adminModal .dashboard-tab{display:flex!important;min-width:0;min-height:44px!important;justify-content:center;align-items:center;gap:3px!important;font:600 14px/1.2 system-ui!important;color:#513964;padding:6px 2px!important;border-radius:10px}
+#adminModal .dashboard-tab.active{background:#35154c;color:white;box-shadow:0 2px 5px #35154c25}
+#adminModal .dashboard-tab:focus-visible{outline:3px solid #9264b3}
+#adminModal .dashboard-tab .count-badge{font-size:11px;min-width:16px;padding:2px;border-radius:8px;background:#e8def0;color:#35154c}
+#workspaceGrid:not([data-view="day"]):not([data-view="location"]) .admin-calendar,
+#workspaceGrid:not([data-view="day"]):not([data-view="location"]) .date-context,
+#workspaceGrid .manual-launch{display:none!important}
+#workspaceGrid:not([data-view="day"]):not([data-view="location"]){grid-template-columns:minmax(0,1fr)!important}
+#adminModal .delete-booking{color:#912641!important;border:1px solid #d5a9b4!important;background:#fff6f8!important;min-height:44px;margin:4px;cursor:pointer}
+#adminModal .appointment-actions,#adminModal .alert-settings-actions{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+#adminModal .alert-settings-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#pushState,#dashboardNotice{color:#35154c;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+#dashboardNotice:empty{display:none}
+#adminModal .admin-tab-panel,#adminModal #pendingRequests{scroll-margin-top:125px}
+@media(max-width:800px){
+ #adminModal .dashboard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #adminModal .dashboard-tab{font-size:clamp(11px,3.3vw,14px)!important}
+ #adminModal .alert-settings-actions button{flex:1 1 145px;min-height:46px}
+}

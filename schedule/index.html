@@ -157,15 +157,23 @@
       <div class="admin-top">
         <div>
           <p class="modal-kicker">Therapist Dashboard</p>
-          <h2>Manage Availability</h2>
+          <h2>My schedule</h2>
         </div>
         <div class="admin-actions">
           <button id="logoutBtn" class="admin-outline" type="button">Log Out</button>
           <button class="modal-close static-close" data-close="adminModal" aria-label="Close">×</button>
         </div>
       </div>
-      <button class="mobile-location-shortcut" type="button" data-admin-tab="location" aria-label="Open Daily Location settings"><span aria-hidden="true">📍</span> Daily Location</button>
-      <button type="button" class="admin-primary full-button manual-launch" aria-haspopup="dialog">+ Add Booking</button>
+      <div class="dashboard-tabs" role="tablist" aria-label="Schedule management">
+<button type="button" class="dashboard-tab active" data-admin-tab="day" id="tab-day" aria-controls="panel-day">Schedule</button>
+<button type="button" class="dashboard-tab" data-admin-tab="bookings" id="tab-bookings" aria-controls="panel-bookings">Bookings <span id="pendingCount" class="count-badge">0</span></button>
+<button type="button" class="dashboard-tab" data-admin-tab="clients" id="tab-clients" aria-controls="panel-clients">Clients</button>
+<button type="button" class="dashboard-tab" data-admin-tab="location" id="tab-location" aria-controls="panel-location">Location</button>
+<button type="button" class="dashboard-tab" data-admin-tab="history" id="tab-history" aria-controls="panel-history">History</button>
+<button type="button" class="dashboard-tab" data-admin-tab="settings" id="tab-settings" aria-controls="panel-settings">Settings</button>
+</div>
+<p id="dashboardNotice" role="status"></p>
+<button type="button" class="admin-primary full-button manual-launch" aria-haspopup="dialog">+ Add Booking</button>
       <dialog id="manualDialog" aria-labelledby="manualHeading">
 <form id="manualForm">
 <div class="manual-head"><h3 id="manualHeading">Add Booking</h3><button id="manualClose" type="button" class="admin-outline">Close</button></div>
@@ -188,7 +196,7 @@
             
 <p id="manualStatus" role="status"></p>
 </form></dialog>
-<div class="admin-grid">
+<div class="admin-grid" id="workspaceGrid" data-view="day">
         <section class="admin-calendar">
           <div class="admin-calendar-header">
             <button id="adminPrevMonth" class="square-nav" aria-label="Previous month">‹</button>
@@ -203,17 +211,9 @@
           <div id="adminCalendarGrid" class="calendar-grid admin-calendar-grid"></div>
         </section>
         <section class="manage-panel">
-          <p class="modal-kicker">Editing</p>
+          <div class="date-context"><p class="modal-kicker">Editing</p>
           <h3 id="adminSelectedDateLabel"></h3>
-          <div id="autoHoursInfo" class="auto-hours-info"></div>
-          <div class="dashboard-tabs" role="tablist" aria-label="Schedule management">
-            <button class="dashboard-tab active" type="button" data-admin-tab="day"><span class="tab-icon">📅</span> Schedule</button>
-            <button class="dashboard-tab" type="button" data-admin-tab="bookings"><span class="tab-icon">💌</span> Bookings <span id="pendingCount" class="count-badge">0</span></button>
-            <button class="dashboard-tab" type="button" data-admin-tab="location"><span class="tab-icon">📍</span> Daily Location</button>
-            <button class="dashboard-tab" type="button" data-admin-tab="settings"><span class="tab-icon">⚙️</span> More</button>
-            <button class="dashboard-tab" type="button" data-admin-tab="clients">Clients</button>
-            <button class="dashboard-tab history-tab" type="button" data-admin-tab="history">History</button>
-          </div>
+          <div id="autoHoursInfo" class="auto-hours-info"></div></div>
           <div class="admin-tab-panel" data-admin-panel="day">
             <label class="switch-row">
               <span><strong>Block entire date</strong><small>No appointment times will be available.</small></span>
@@ -271,7 +271,7 @@
               <input id="holidayName" type="text" placeholder="e.g. Special Public Holiday">
             </label>
             <div class="admin-divider"></div>
-            <button type="button" class="admin-primary full-button manual-launch" aria-haspopup="dialog">+ Add Booking</button><div class="admin-divider"></div>
+            <div class="admin-divider"></div>
             <div class="manage-heading"><strong>Block a Time Range</strong><small>For errands, breaks or personal time. Clients only see “Unavailable”.</small></div>
             <div class="range-grid">
               <label>From<select id="manualBlockStart"></select></label>
@@ -300,13 +300,13 @@
             </div>
           </div>
           <div class="admin-tab-panel hidden" data-admin-panel="bookings">
-            <button type="button" class="admin-primary full-button manual-launch" aria-haspopup="dialog">+ Add Booking</button>
-      <section id="bookingReport" aria-label="Booking totals"></section>
+            
+      
             <div class="manage-heading"><strong>Pending Website Requests</strong><small>Confirming a request applies your default buffer and immediately removes the range from public availability.</small></div>
             <div id="pendingRequests" class="appointment-list"></div>
             <div class="admin-divider"></div>
             <div class="manage-heading"><strong>Upcoming Confirmed Appointments</strong><small>Client details stay private in the admin dashboard.</small></div>
-            <div id="upcomingAppointments" class="appointment-list"></div>
+            <div id="upcomingAppointments" class="appointment-list"></div><section id="bookingReport" aria-label="Booking totals"></section>
           </div>
           <div class="admin-tab-panel hidden" data-admin-panel="clients" id="clientPanel">
 <h3>Client history &amp; notes</h3>
@@ -334,7 +334,21 @@
           </div>
           <div class="admin-tab-panel hidden" data-admin-panel="settings">
             <div class="admin-divider"></div>
-            <div class="manage-heading"><strong>Booking Rules</strong><small>These rules are applied to the public website automatically.</small></div>
+            <div class="manage-heading"><strong>Pending Booking Alerts</strong><small>Enable push on each phone. Alerts continue after you close the app or sign out until you turn them off here. On iPhone, open the app from your Home Screen first.</small></div>
+            <div class="alert-settings-card">
+              <div class="alert-settings-copy">
+                <strong id="alertStatusTitle">Booking alerts are off</strong>
+                <small id="alertStatusText">Enable alerts once on this device to allow notifications and the booking chime.</small>
+              </div>
+              <p id="pushState" role="status"></p><div class="alert-settings-actions">
+                <button id="enableAlertsBtn" class="admin-primary" type="button">Enable Booking Alerts</button>
+                <button id="toggleAlertSoundBtn" class="admin-outline" type="button">Mute in-app sound</button>
+                <button id="testAlertBtn" class="admin-outline" type="button">Test in-app alert</button>
+<button type="button" id="pushTest" class="admin-primary">Test background push</button><button type="button" id="pushOff" class="admin-outline">Turn off alerts</button>
+              </div>
+            </div>
+            <div class="admin-divider"></div>
+<div class="manage-heading"><strong>Booking Rules</strong><small>These rules are applied to the public website automatically.</small></div>
             <div class="range-grid">
               <label>Default buffer<select id="settingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
               <label>Minimum notice<select id="settingNotice"><option value="0">No minimum</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="720">12 hours</option><option value="1440">24 hours</option></select></label>
@@ -342,29 +356,16 @@
             </div>
             <button id="saveSettingsBtn" class="admin-primary full-button" type="button">Save Booking Rules</button>
             <div class="admin-divider"></div>
-            <div class="manage-heading"><strong>Pending Booking Alerts</strong><small>Get a branded popup and chime when a new website request arrives while this app is open. Browser/device notifications are also shown when permission is granted.</small></div>
-            <div class="alert-settings-card">
-              <div class="alert-settings-copy">
-                <strong id="alertStatusTitle">Booking alerts are off</strong>
-                <small id="alertStatusText">Enable alerts once on this device to allow notifications and the booking chime.</small>
-              </div>
-              <div class="alert-settings-actions">
-                <button id="enableAlertsBtn" class="admin-primary" type="button">Enable Booking Alerts</button>
-                <button id="toggleAlertSoundBtn" class="admin-outline" type="button">Mute Sound</button>
-                <button id="testAlertBtn" class="admin-outline" type="button">Test Alert</button>
-              </div>
-            </div>
-            <div class="admin-divider"></div>
-<button type="button" class="admin-outline full-button" id="changePassword">Change password</button>
+            <button type="button" class="admin-outline full-button" id="changePassword">Change password</button>
             <p class="admin-help">The initial administrator remains <strong>infocampbellweb@gmail.com</strong>. Add another account in Supabase Authentication first, then add its email to <code>schedule_admins</code>.</p><div class="admin-divider"></div>
-            <div class="manage-heading"><strong>Activity History</strong><small>See recent schedule and booking changes without adding another main navigation tab.</small></div>
+            <div class="manage-heading"><strong>Activity History</strong><small>Review recent schedule and booking changes.</small></div>
             <button id="viewHistoryBtn" class="admin-outline full-button" type="button">View Activity History</button>
           </div>
           <div class="admin-tab-panel hidden" data-admin-panel="history">
             <div class="manage-heading"><strong>Activity History</strong><small>Recent schedule, booking, holiday and settings changes.</small></div>
-            <button id="backToSettingsBtn" class="admin-outline full-button" type="button">← Back to More</button>
+            <button id="backToSettingsBtn" class="admin-outline full-button" type="button">← Settings</button>
             <div class="admin-divider"></div>
-            <button id="undoDayBtn" class="admin-outline full-button" type="button">Undo Last Change for Selected Date</button>
+            <button id="undoDayBtn" class="admin-outline full-button" type="button">Undo last schedule change for selected date</button>
             <div id="historyList" class="history-list"></div>
           </div>
           <p id="saveMessage" class="save-message" aria-live="polite"></p>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "jade-jinhua-schedule-v16";
+const CACHE_NAME = "jade-jinhua-schedule-v17";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -47,11 +47,11 @@ self.addEventListener("fetch", event => {
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   const appointmentId = event.notification.data?.appointmentId || null;
-  const targetUrl = event.notification.data?.url || "./?pending=1";
+  const targetUrl = new URL("./?pending=1",self.registration.scope).href;
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then(async clientList => {
       for (const client of clientList) {
-        if ("focus" in client) {
+        if (client.url.startsWith(self.registration.scope) && "focus" in client) {
           await client.focus();
           client.postMessage({ type: "OPEN_PENDING_BOOKINGS", appointmentId });
           return;
@@ -60,4 +60,15 @@ self.addEventListener("notificationclick", event => {
       if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
+});
+
+self.addEventListener('push',event=>{
+ let data={};
+ try{data=event.data?.json()||{}}catch{}
+ const icon=new URL('images/logo-app.png',self.registration.scope).href;
+ event.waitUntil(self.registration.showNotification(data.test?'Jade Jinhua · Push test':'New booking request',{
+   body:data.test?'This device received a server notification.':'Open your schedule to review the request.',
+   tag:data.test?'jade-test':'jade-request-'+(data.id||Date.now()),
+   icon,renotify:true,data:{appointmentId:data.id||null}
+ }));
 });
