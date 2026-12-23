@@ -281,24 +281,52 @@ async function refreshAdminData(render=true) {
   if(render) { await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); }
   else { renderBookingsPanels(); renderHistory(); updateAlertSettingsUI(); }
 }
-function ensureBookingAlertAudio() {
-  if (!bookingAlertAudio) {
-    bookingAlertAudio = new Audio('notification.wav');
-    bookingAlertAudio.preload = 'auto';
-    bookingAlertAudio.volume = 0.8;
+const alertSounds=new Map([
+  ['original','notification.wav'],['bubbles','tones/bubbles.mp3'],
+  ['trumpets','tones/trumpets.mp3'],['bells','tones/bells.mp3'],['marimba','tones/marimba.mp3']
+]);
+const tonePicker=$('alertTone'),volumeSlider=$('toneVolume');
+const savedTone=localStorage.getItem('jade_alert_tone');
+tonePicker.value=alertSounds.has(savedTone)?savedTone:'original';
+const savedLevel=Number(localStorage.getItem('jade_alert_volume')??80);
+volumeSlider.value=String(Number.isFinite(savedLevel)&&savedLevel>=0&&savedLevel<=100?savedLevel:80);
+function applyLevel(){
+  $('toneLevel').textContent=volumeSlider.value+'%';
+  if(bookingAlertAudio)bookingAlertAudio.volume=Number(volumeSlider.value)/100;
+}
+applyLevel();
+function rememberTone(key,value){
+  try{localStorage.setItem(key,value);$('toneFeedback').textContent='Saved on this device.'}
+  catch{$('toneFeedback').textContent='Device storage unavailable. This setting applies until you reload.'}
+}
+function ensureBookingAlertAudio(){
+  if(!bookingAlertAudio){
+    bookingAlertAudio=new Audio(alertSounds.get(tonePicker.value)||'notification.wav');
+    bookingAlertAudio.preload='auto';
+    applyLevel();
   }
   return bookingAlertAudio;
 }
-async function playBookingAlertSound() {
-  if (!bookingAlertSoundEnabled) return;
-  try {
+async function playBookingAlertSound(preview=false){
+  if(!preview&&!bookingAlertSoundEnabled)return;
+  if(Number(volumeSlider.value)===0){if(preview)$('toneFeedback').textContent='Raise the volume to preview.';return}
+  try{
     const audio=ensureBookingAlertAudio();
     audio.currentTime=0;
     await audio.play();
-  } catch (error) {
-    console.info('Booking alert sound requires a user interaction on this device.',error);
+    if(preview)$('toneFeedback').textContent=bookingAlertSoundEnabled?'Playing preview.':'Preview only. Alerts are muted.';
+  }catch(error){
+    if(error.name!=='AbortError')$('toneFeedback').textContent='Could not play this tone. Check your connection and tap Preview again.';
   }
 }
+tonePicker.onchange=()=>{
+  bookingAlertAudio?.pause();
+  bookingAlertAudio=null;
+  rememberTone('jade_alert_tone',tonePicker.value);
+  ensureBookingAlertAudio();
+};
+volumeSlider.oninput=()=>{applyLevel();rememberTone('jade_alert_volume',volumeSlider.value);updateAlertSettingsUI()};
+$('tonePreview').onclick=()=>playBookingAlertSound(true);
 function notificationPermissionText() {
   if (!('Notification' in window)) return 'Device notifications are not supported by this browser.';
   if (Notification.permission==='granted') return 'Device notifications are allowed.';
@@ -310,7 +338,7 @@ function updateAlertSettingsUI() {
   if (!title || !text) return;
   if (bookingAlertsEnabled) {
     title.textContent='In-app alerts enabled';
-    text.textContent=`In-app pending-booking popups are on. ${bookingAlertSoundEnabled?'Chime is on.':'Chime is muted.'} ${notificationPermissionText()}`;
+    text.textContent=`In-app pending-booking popups are on. ${bookingAlertSoundEnabled&&Number(volumeSlider.value)>0?'In-app sound is on.':'In-app sound is muted.'} ${notificationPermissionText()}`;
     if(enable) enable.textContent='Enable or refresh push';
   } else {
     title.textContent='Booking alerts are off';
@@ -367,7 +395,7 @@ $('toggleAlertSoundBtn')?.addEventListener('click',async()=>{
   bookingAlertSoundEnabled=!bookingAlertSoundEnabled;
   localStorage.setItem('jade_booking_alert_sound',String(bookingAlertSoundEnabled));
   updateAlertSettingsUI();
-  if(bookingAlertSoundEnabled) await playBookingAlertSound();
+  if(bookingAlertSoundEnabled) await playBookingAlertSound();else bookingAlertAudio?.pause();
 });
 $('testAlertBtn')?.addEventListener('click',()=>showPendingBookingAlert({id:'test',status:'pending',day:isoDate(new Date()),start_time:'09:00',service:'Test appointment',client_name:'Test client'},{test:true}));
 $('dismissBookingAlertBtn')?.addEventListener('click',dismissBookingAlert);
@@ -379,12 +407,10 @@ document.addEventListener('pointerdown',async function primeBookingAudio(){
   document.removeEventListener('pointerdown',primeBookingAudio);
   if(!bookingAlertsEnabled || !bookingAlertSoundEnabled) return;
   try{
-    const audio=ensureBookingAlertAudio(), previousVolume=audio.volume;
-    audio.volume=0;
-    await audio.play();
-    audio.pause();
-    audio.currentTime=0;
-    audio.volume=previousVolume;
+    const audio=ensureBookingAlertAudio();
+    audio.muted=true;
+    try{await audio.play();audio.pause();audio.currentTime=0}
+    finally{audio.muted=false}
   }catch(error){console.info('Alert audio will unlock when Enable Alerts or Test Alert is used.',error);}
 },{passive:true});
 function subscribeAdminRealtime() {
@@ -896,7 +922,7 @@ async function checkPush(action='status'){
  const report=t=>{if(seq===pushSeq)out.textContent=t};
  try{
    if(action==='disable'){
-     bookingAlertsEnabled=false;localStorage.setItem('jade_booking_alerts_enabled','false');dismissBookingAlert();updateAlertSettingsUI();
+     bookingAlertAudio?.pause();bookingAlertsEnabled=false;localStorage.setItem('jade_booking_alerts_enabled','false');dismissBookingAlert();updateAlertSettingsUI();
    }
    if(!pushAvailable()){report('Use HTTPS and a browser with Web Push. On iPhone, install to the Home Screen and open from there.');return}
    if(action==='enable'){
@@ -937,7 +963,7 @@ async function checkPush(action='status'){
    report('This device is registered for background push.');
  }catch(e){report(e.name==='NotAllowedError'?'Allow notifications on this device, then retry.':e.message||'Unable to register push. Please try again.')}
 }
-async function enableBookingAlerts(){await checkPush('enable')}
+async function enableBookingAlerts(){playBookingAlertSound();await checkPush('enable')}
 $('pushTest').onclick=()=>checkPush('test');
 $('pushOff').onclick=()=>checkPush('disable');
 init();

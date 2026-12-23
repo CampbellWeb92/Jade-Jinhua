@@ -1324,3 +1324,13 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
  #adminModal .dashboard-tab{font-size:clamp(11px,3.3vw,14px)!important}
  #adminModal .alert-settings-actions button{flex:1 1 145px;min-height:46px}
 }
+.tone-settings{display:grid;gap:8px;padding:14px;background:#f8f5fb;border:1px solid #dfd6e8;border-radius:14px;color:#35154c}
+.tone-settings label{font-weight:650;margin:0}
+.tone-settings small{line-height:1.5;color:#564562}
+.tone-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:6px}
+#alertTone,#tonePreview{min-height:46px;border-radius:10px;margin:0;padding:8px 10px}
+#alertTone{width:100%;font-size:16px;background:white;color:#35154c;border:1px solid #b6a0c8}
+#toneLevel{float:right;font-variant-numeric:tabular-nums}
+#adminModal #toneVolume{width:100%;min-height:32px;padding:0;margin:0;accent-color:#461665;cursor:pointer}
+#toneFeedback:empty{display:none}
+@media(max-width:390px){.tone-pick{grid-template-columns:1fr}}

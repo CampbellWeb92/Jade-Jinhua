@@ -2712,3 +2712,12 @@ footer>a{display:grid;place-items:center;min-height:44px;min-width:44px}
  .photo-tile img,.photo-tile:after{transition:none}
  .photo-tile:is(:hover,:focus-visible,:active) img{transform:none}
 }
+
+/* Keep the orchid and candles in view with the portrait crop. */
+.hero .hero-media img{object-position:50% 52%}
+.hero .hero-media::after{background:linear-gradient(180deg,#0b031213,#10051c6b 36%,#0d031bb0 64%,#06040c88),radial-gradient(ellipse at center,#12091d44,transparent 75%)}
+@media(max-width:768px){
+  .hero .hero-media img{object-position:72% center}
+  .hero{min-height:clamp(450px,68svh,650px);align-items:end;padding-bottom:clamp(40px,7svh,72px)}
+  .hero .hero-media::after{background:linear-gradient(180deg,#10041608,#1306222b 32%,#0e04199c 56%,#06030ded)}
+}

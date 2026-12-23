@@ -1,4 +1,4 @@
-const CACHE_NAME = "jade-jinhua-schedule-v17";
+const CACHE_NAME = "jade-jinhua-schedule-v18";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,10 @@ const STATIC_ASSETS = [
   "../config.js",
   "./manifest.webmanifest",
   "./notification.wav",
+  "./tones/bubbles.mp3",
+  "./tones/trumpets.mp3",
+  "./tones/bells.mp3",
+  "./tones/marimba.mp3",
   "./images/logo-app.png",
   "../logo.webp",
   "../mobile.webp"

@@ -10,14 +10,13 @@
   <meta name="theme-color" content="#35154c">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <link rel="preload" as="image" href="massage.webp" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="image" href="mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="spa-hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=19">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jade Jinhua | Private Appointments in Rosebank">
   <meta property="og:description" content="Private massage appointments in Rosebank near Rosebank Mall, with secure parking and advance booking.">
@@ -78,8 +77,7 @@
   </div>
   <header class="hero" id="hero">
     <picture class="hero-media" aria-hidden="true">
-      <source media="(max-width: 768px)" srcset="mobile.webp">
-      <img src="massage.webp" width="1440" height="737" alt="" fetchpriority="high" decoding="async">
+      <img src="spa-hero.webp" width="1536" height="864" alt="" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-inner">
       <span class="eyebrow">Rosebank · Johannesburg</span>
@@ -101,7 +99,26 @@
         </div>
       </div>
     </section>
-   
+    <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Gallery</span>
+        <h2 class="section-title" id="galleryTitle">A calm private setting</h2>
+      </div>
+      <div class="container photo-grid" id="gallery">
+        <button type="button" class="photo-tile" aria-label="View photo 1 of 6" aria-haspopup="dialog"><img src="gallery/jade.jpg" loading="lazy" decoding="async" alt="Jade Jinhua · 1" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 2 of 6" aria-haspopup="dialog"><img src="gallery/2.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 2" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 3 of 6" aria-haspopup="dialog"><img src="gallery/3.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 3" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 4 of 6" aria-haspopup="dialog"><img src="gallery/4.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 4" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 5 of 6" aria-haspopup="dialog"><img src="gallery/5.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 5" draggable="false"><span aria-hidden="true">↗</span></button>
+        <button type="button" class="photo-tile" aria-label="View photo 6 of 6" aria-haspopup="dialog"><img src="gallery/6.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 6" draggable="false"><span aria-hidden="true">↗</span></button>
+      </div>
+      <dialog id="photoViewer" aria-label="Photo viewer">
+        <div class="viewer-head"><span id="photoCount" aria-live="polite"></span><button type="button" id="photoClose" aria-label="Close photo" autofocus>×</button></div>
+        <img id="photoFull" alt="" draggable="false">
+        <button type="button" id="photoPrev" aria-label="Previous photo">‹</button>
+        <button type="button" id="photoNext" aria-label="Next photo">›</button>
+      </dialog>
+    </section>
     <section class="section" id="rates-and-services">
       <div class="container center section-heading-block">
         <span class="eyebrow">Rates &amp; Services</span>
@@ -380,28 +397,6 @@
         <details class="faq-item card"><summary>When is the exact address provided?</summary><p>The exact address is shared only after your appointment has been accepted and confirmed.</p></details>
       </div>
     </section>
-
-     <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Gallery</span>
-        <h2 class="section-title" id="galleryTitle">Visual Showcase</h2>
-      </div>
-      <div class="container photo-grid" id="gallery">
-        <button type="button" class="photo-tile" aria-label="View photo 1 of 6" aria-haspopup="dialog"><img src="gallery/jade.jpg" loading="lazy" decoding="async" alt="Jade Jinhua · 1" draggable="false"><span aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 2 of 6" aria-haspopup="dialog"><img src="gallery/2.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 2" draggable="false"><span aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 3 of 6" aria-haspopup="dialog"><img src="gallery/3.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 3" draggable="false"><span aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 4 of 6" aria-haspopup="dialog"><img src="gallery/4.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 4" draggable="false"><span aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 5 of 6" aria-haspopup="dialog"><img src="gallery/5.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 5" draggable="false"><span aria-hidden="true">↗</span></button>
-        <button type="button" class="photo-tile" aria-label="View photo 6 of 6" aria-haspopup="dialog"><img src="gallery/6.webp" loading="lazy" decoding="async" alt="Jade Jinhua · 6" draggable="false"><span aria-hidden="true">↗</span></button>
-      </div>
-      <dialog id="photoViewer" aria-label="Photo viewer">
-        <div class="viewer-head"><span id="photoCount" aria-live="polite"></span><button type="button" id="photoClose" aria-label="Close photo" autofocus>×</button></div>
-        <img id="photoFull" alt="" draggable="false">
-        <button type="button" id="photoPrev" aria-label="Previous photo">‹</button>
-        <button type="button" id="photoNext" aria-label="Next photo">›</button>
-      </dialog>
-    </section>
-
   </main>
   <a href="#hero" id="backToTop" aria-label="Back to the top" title="Back to the top" tabindex="-1">▲</a>
   <footer>

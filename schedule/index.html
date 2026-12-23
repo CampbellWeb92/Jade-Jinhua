@@ -340,6 +340,23 @@
                 <strong id="alertStatusTitle">Booking alerts are off</strong>
                 <small id="alertStatusText">Enable alerts once on this device to allow notifications and the booking chime.</small>
               </div>
+              <div class="tone-settings">
+                <label for="alertTone">In-app alert tone</label>
+                <div class="tone-pick">
+                  <select id="alertTone">
+                    <option value="original">Original chime</option>
+                    <option value="bubbles">Bubbles</option>
+                    <option value="trumpets">Trumpets</option>
+                    <option value="bells">Crystal Bells</option>
+                    <option value="marimba">Marimba</option>
+                  </select>
+                  <button id="tonePreview" type="button" class="admin-outline">Preview</button>
+                </div>
+                <label for="toneVolume">Volume <output id="toneLevel" for="toneVolume">80%</output></label>
+                <input id="toneVolume" type="range" min="0" max="100" step="5" value="80">
+                <small>Saved on this device. Your phone controls the sound when the app is in the background.</small>
+                <small id="toneFeedback" role="status"></small>
+              </div>
               <p id="pushState" role="status"></p><div class="alert-settings-actions">
                 <button id="enableAlertsBtn" class="admin-primary" type="button">Enable Booking Alerts</button>
                 <button id="toggleAlertSoundBtn" class="admin-outline" type="button">Mute in-app sound</button>
