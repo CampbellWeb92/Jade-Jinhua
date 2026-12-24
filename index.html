@@ -18,7 +18,7 @@
   <link rel="preload" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/Montserrat_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/css/identity.css?v=6">
-  <link rel="stylesheet" href="assets/css/styles.css?v=26">
+  <link rel="stylesheet" href="assets/css/styles.css?v=27">
   <link rel="stylesheet" href="assets/css/booking.css?v=5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jade Jinhua | Private Appointments in Rosebank">
@@ -35,7 +35,7 @@
     type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jade Jinhua","telephone":"+27604761188","address":"Rosebank, Johannesburg, South Africa","priceRange":"R1100–R2000","openingHours":"Mo-Fr 09:00-19:00"}</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
-  <script src="assets/js/main.js?v=21" defer></script>
+  <script src="assets/js/main.js?v=22" defer></script>
 </head>
 
 <body>
@@ -152,7 +152,9 @@
       <dialog id="photoViewer" aria-label="Photo viewer">
         <div class="viewer-head"><span id="photoCount" aria-live="polite"></span><button type="button" id="photoClose"
             aria-label="Close photo" autofocus>×</button></div>
-        <img id="photoFull" alt="" draggable="false">
+        <div class="watermark-viewer">
+    <img id="photoFull" alt="" draggable="false">
+</div>
         <button type="button" id="photoPrev" aria-label="Previous photo">‹</button>
         <button type="button" id="photoNext" aria-label="Next photo">›</button>
       </dialog>
