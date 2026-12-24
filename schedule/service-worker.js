@@ -80,18 +80,3 @@ self.addEventListener('push',event=>{
    icon,renotify:true,data:{appointmentId:data.id||null}
  }));
 });
-
-
-// Jade Jinhua gallery image protection
-["contextmenu", "dragstart"].forEach(eventName => {
-    document.addEventListener(eventName, function (event) {
-        if (
-            event.target.closest(
-                "#gallery, #photoViewer"
-            )
-        ) {
-            event.preventDefault();
-        }
-    });
-});
-

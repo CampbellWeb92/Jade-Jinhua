@@ -4,7 +4,7 @@
 <h1>Jade Jinhua</h1><p>Choose a photo and a gallery position. This tool works locally. It creates a smaller copy with the name printed on the image. Keep the original private.</p>
 <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
 <label>Gallery position<select id="slot"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<canvas id="preview" hidden></canvas><button id="save" disabled>Save watermarked WebP</button><p id="status"></p>
+<canvas id="preview" hidden></canvas><button id="save" disabled>Save watermarked image</button><p id="status"></p>
 <script>
 const el=id=>document.getElementById(id),cv=el('preview'),ctx=cv.getContext('2d');
 el('photo').onchange=async e=>{
@@ -13,14 +13,14 @@ try{
  const pic=await createImageBitmap(e.target.files[0]),scale=Math.min(1,1000/Math.max(pic.width,pic.height));
  const w=cv.width=Math.round(pic.width*scale),h=cv.height=Math.round(pic.height*scale);
  ctx.drawImage(pic,0,0,w,h);pic.close();
- ctx.font='italic '+Math.min(w/13,h/10)+'px Georgia';ctx.textAlign='center';ctx.shadowBlur=6;ctx.shadowColor='#130622';ctx.fillStyle='rgba(255,255,255,.74)';
- ctx.fillText('Jade Jinhua',w*.5,h*.78);
+ ctx.font='italic '+Math.min(w*.105,h*.12)+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowBlur=6;ctx.shadowColor='#130622';ctx.fillStyle='rgba(255,255,255,.74)';
+ ctx.fillText('Jade Jinhua',w*.5,h*.5);
  cv.hidden=false;el('save').disabled=false;el('status').textContent='';
 }catch{el('status').textContent='Choose a JPEG, PNG or WebP image.'}
 };
 el('save').onclick=()=>cv.toBlob(blob=>{
- if(blob?.type!=='image/webp'){el('status').textContent='Open this tool in Chrome for WebP export.';return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=el('slot').value+'.webp';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- el('status').textContent='Replace Jade/gallery/'+a.download+' with the saved copy, then upload that file to your host.';
-},'image/webp',.79)
+ if(!blob || !['image/webp','image/jpeg'].includes(blob.type)){el('status').textContent='Open this tool in Chrome for WebP export.';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=({1:'jade.jpg',2:'red.jpg'}[el('slot').value]||el('slot').value+'.webp');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ el('status').textContent='Replace gallery/'+a.download+' with the saved copy, then upload that file to your host.';
+},Number(el('slot').value)<=2?'image/jpeg':'image/webp',.9)
 </script></html>
