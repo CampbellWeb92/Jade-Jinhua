@@ -1343,3 +1343,10 @@ body::before{position:fixed;content:"";inset:0;pointer-events:none;background:ra
 #adminModal.night #bookingReport *{background:var(--paper)!important;color:white!important}
 #adminModal #sheetBody label{display:grid;margin:12px 0}
 #sheetBody input,#sheetBody select{min-height:44px;font-size:16px}
+
+/* Hide back-to-top button on mobile only */
+@media (max-width: 900px) {
+    #backToTop {
+        display: none !important;
+    }
+}
