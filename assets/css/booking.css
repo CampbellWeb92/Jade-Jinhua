@@ -950,3 +950,22 @@
   .booking-layout { width: calc(100% - 36px); }
   .booking-heading { padding-inline: 0; }
 }
+
+/* Refined booking controls; selection and availability states are unchanged. */
+.booking-section { padding-top: clamp(38px, 4.5vw, 62px); }
+.booking-panel > summary { border-radius: 28px; padding-inline: 30px; letter-spacing: .025em; }
+.booking-panel[open] > summary { padding-inline: 12px; letter-spacing: .14em; }
+.booking-panel .booking-step-actions .btn { border-radius: 28px; }
+.booking-step-heading { margin-bottom: 26px; }
+.booking-step-heading p { line-height: 1.8; }
+.booking-wizard .step-grid { gap: 26px; }
+.booking-wizard .field { row-gap: 9px; }
+.choice-pill, .booking-service-choice, .time-choice { border-radius: 12px; }
+.booking-wizard .booking-step-actions { margin-top: 32px; gap: 12px; }
+.booking-date-field { margin-block: 28px; }
+@media (max-width: 700px) {
+  .booking-wizard .step-grid { gap: 20px; }
+  .booking-step-heading { margin-bottom: 22px; }
+  .booking-wizard .booking-step-actions { margin-top: 26px; gap: 9px; }
+  .booking-panel > summary { padding-inline: 24px; }
+}

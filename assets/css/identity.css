@@ -157,3 +157,20 @@ h1 i, h2 i { font: inherit; color: var(--lilac); }
   }
   .btn:hover { transform: none; }
 }
+
+/* Refined public-site typography and action controls. */
+:root { --section-space: clamp(80px, 8vw, 124px); }
+body { line-height: 1.8; }
+.section-title { line-height: 1.13; letter-spacing: -.035em; }
+.section-heading-block { margin-block-end: clamp(30px, 4vw, 56px); }
+.section-intro { line-height: 1.85; }
+.btn { min-height: 50px; padding: 13px 26px; border-radius: 28px; gap: 10px; font-size: .81rem; letter-spacing: .025em; }
+.btn-gold { border-color: #e5d5f5a0; box-shadow: 0 3px 12px #0002; }
+.btn-outline { border-color: #e5d8f065; }
+.btn-gold:is(:hover,:focus-visible) { box-shadow: 0 7px 20px #c8abed30; }
+.btn:disabled:hover { transform: none; }
+@media (max-width: 700px) {
+  :root { --section-space: clamp(60px, 15vw, 82px); }
+  .section-heading-block { margin-block-end: 28px; }
+  .btn { padding-inline: 17px; min-height: 48px; }
+}

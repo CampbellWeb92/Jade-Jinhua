@@ -966,3 +966,36 @@ footer p { font-size: .73rem; margin-top: 9px; letter-spacing: .07em; }
   .legal-links span { display: none; }
 }
 
+
+/* Consistent rhythm without changing the existing composition or imagery. */
+.hero-actions { gap: 14px; flex-wrap: wrap; margin-top: clamp(30px, 3.2vw, 44px); }
+.hero p { line-height: 1.9; }
+.story { padding-block: clamp(30px, 4vw, 56px) 18px; }
+.philosophy-card p { line-height: 1.95; margin-top: 26px; }
+.services-grid, .visit-info { gap: clamp(24px, 3vw, 42px); }
+.service-content { padding-bottom: clamp(18px, 2.1vw, 28px); }
+.service-content h3 { margin-bottom: 24px; }
+.price-item { padding-block: 10px; border-radius: 10px; }
+.book-cue { letter-spacing: .025em; }
+.visit-card { padding-block: clamp(32px, 4vw, 52px); }
+.hours-table { gap: 13px; margin-block: 26px 20px; }
+.guide-list { gap: 15px; }
+.guide-row > summary { padding-block: 20px; }
+.guide-copy, .faq-item p { line-height: 1.9; }
+.guide-copy p + p { margin-top: 1em; }
+.faq-list summary { padding-block: 17px; }
+.closing-message { line-height: 1.75; }
+footer { padding-block: 34px max(30px, env(safe-area-inset-bottom)); }
+@media (max-width: 810px) {
+  .story { padding-top: 16px; }
+  .philosophy-card p { margin-top: 20px; line-height: 1.9; }
+  .guide-row > summary { padding-block: 17px; }
+}
+@media (max-width: 680px) {
+  .hero-actions { gap: 10px; margin-top: 26px; }
+  .hero-actions .btn { padding-inline: 9px; }
+  .hero p { line-height: 1.8; }
+  .service-content h3 { margin-bottom: 18px; }
+  .price-item { padding-block: 8px; }
+  .book-direct { min-height: 44px; }
+}

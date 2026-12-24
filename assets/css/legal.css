@@ -69,3 +69,8 @@ body {
 .legal-heading .eyebrow { justify-content: center; }
 .legal-heading .eyebrow::before { display: none; }
 .legal-card { border-top: 1px solid var(--line); }
+
+/* Comfortable reading rhythm on public policy pages. */
+.legal-card h2 { margin-top: 38px; margin-bottom: 15px; }
+.legal-card p { line-height: 1.95; }
+.legal-card p + p { margin-top: 1em; }
