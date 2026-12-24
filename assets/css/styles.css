@@ -592,7 +592,7 @@ body.modal-open, body.viewing-photo { overflow: hidden; }
   font: 400 .92rem/1 Arial, sans-serif;
   text-decoration: none;
   transform: translateY(10px);
-  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 #backToTop.show {
@@ -619,22 +619,10 @@ body.modal-open, body.viewing-photo { overflow: hidden; }
  .photo-tile img,.photo-tile:after{transition:none}
  .photo-tile:is(:hover,:focus-visible,:active) img{transform:none}
 }
-#backToTop.show:hover { transform: translateY(-3px); }
+#backToTop.show:is(:hover, :focus-visible) { transform: translateY(-3px); background: var(--lavender); box-shadow: 0 12px 28px rgba(0,0,0,.45), 0 0 14px var(--lilac); }
 @media (max-width: 900px) {
   .sparkles { opacity: .62; }
-  #backToTop {
-    top: calc((var(--bar) - 40px) / 2);
-    bottom: auto;
-    left: calc(var(--gutter) + var(--bar) - 4px);
-    right: auto;
-    width: 40px;
-    height: 40px;
-    background: transparent;
-    color: var(--lilac);
-    box-shadow: none;
-    z-index: 115;
-    font-size: .8rem;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .sparkles { display: none; }
