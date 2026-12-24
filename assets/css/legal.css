@@ -13,14 +13,7 @@ body {
   gap: 24px;
   padding: max(26px, env(safe-area-inset-top)) 20px 0;
 }
-.legal-header img { display: block; width: clamp(94px, 10vw, 116px); height: auto; }
-.legal-header::before, .legal-header::after {
-  content: "";
-  height: 1px;
-  width: min(27%, 320px);
-  background: linear-gradient(90deg, transparent, var(--line));
-}
-.legal-header::after { transform: scaleX(-1); }
+.legal-header img { display: block; width: clamp(76px, 8vw, 96px); height: auto; }
 .legal-main {
   flex: 1;
   width: min(1010px, 100% - 2 * var(--gutter));
@@ -29,7 +22,7 @@ body {
   text-align: center;
 }
 .legal-heading { margin-bottom: clamp(34px, 4.25vw, 62px); }
-.legal-main h1 { font-size: clamp(2.75rem, 6.8vw, 6rem); }
+.legal-main h1 { font-size: clamp(2.55rem, 5.5vw, 4.7rem); }
 .legal-main h1 i { color: var(--gold); }
 .intro {
   max-width: 65ch;
@@ -42,12 +35,12 @@ body {
   display: grid;
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr);
   text-align: left;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
   overflow-wrap: anywhere;
 }
 .legal-card > * {
   padding-block: clamp(24px, 3vw, 42px);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
 .legal-card h2 {
   grid-column: 1;

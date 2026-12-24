@@ -468,32 +468,63 @@ const price=getPriceBreakdown();
     if(whatsappWindow) whatsappWindow.location.href=whatsappUrl; else window.location.href=whatsappUrl;
   });
   window.addEventListener("pagehide",()=>{if(scheduleDb)scheduleChannels.forEach(ch=>scheduleDb.removeChannel(ch));});
-  // Gallery and keyboard-accessible photo viewer.
-  const viewer=byId('photoViewer'),full=byId('photoFull');
-  const tiles=[...document.querySelectorAll('.photo-tile')];
-  let photo=0,gesture=null;
-  function showPhoto(n){
-    photo=(n+tiles.length)%tiles.length;
-    const image=tiles[photo].querySelector('img');
-    full.src=image.src; full.alt=image.alt;
-    byId('photoCount').textContent=(photo+1)+' / '+tiles.length;
+  // Keep the single gallery image and the full-screen viewer in sync.
+  const gallery = byId("gallery");
+  const viewer = byId("photoViewer");
+  const full = byId("photoFull");
+  const tiles = [...gallery.querySelectorAll(".photo-tile")];
+  let photo = 0;
+  function showPhoto(index) {
+    photo = (index + tiles.length) % tiles.length;
+    tiles.forEach((tile, i) => { tile.hidden = i !== photo; });
+    const image = tiles[photo].querySelector("img");
+    const position = (photo + 1) + " / " + tiles.length;
+    byId("galleryPosition").textContent = position;
+    byId("photoCount").textContent = position;
+    if (viewer.open) {
+      full.src = image.src;
+      full.alt = image.alt;
+    }
   }
-  tiles.forEach((tile,i)=>tile.onclick=()=>{showPhoto(i);viewer.showModal();document.body.classList.add('viewing-photo')});
-  byId('photoPrev').onclick=()=>showPhoto(photo-1);
-  byId('photoNext').onclick=()=>showPhoto(photo+1);
-  byId('photoClose').onclick=()=>viewer.close();
-  viewer.onclose=()=>{gesture=null;document.body.classList.remove('viewing-photo')};
-  viewer.onkeydown=e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photo+(e.key==='ArrowLeft'?-1:1))}
-  };
-  viewer.addEventListener('touchstart',e=>{gesture=e.touches.length===1?e.touches[0]:null},{passive:true});
-  viewer.addEventListener('touchcancel',()=>gesture=null);
-  viewer.addEventListener('touchend',e=>{
-    if(!gesture)return;
-    const dx=e.changedTouches[0].clientX-gesture.clientX,dy=e.changedTouches[0].clientY-gesture.clientY;
-    gesture=null;
-    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)showPhoto(photo+(dx<0?1:-1));
-  },{passive:true});
+  tiles.forEach((tile, i) => tile.addEventListener("click", () => {
+    viewer.showModal();
+    document.body.classList.add("viewing-photo");
+    showPhoto(i);
+  }));
+  for (const prefix of ["gallery", "photo"]) {
+    byId(prefix + "Prev").addEventListener("click", () => showPhoto(photo - 1));
+    byId(prefix + "Next").addEventListener("click", () => showPhoto(photo + 1));
+  }
+  byId("photoClose").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => {
+    document.body.classList.remove("viewing-photo");
+    tiles[photo].focus({ preventScroll: true });
+  });
+  for (const area of [viewer, byId("gallery-showcase")]) {
+    let start = null;
+    area.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const onPhoto = gallery.contains(event.target);
+      showPhoto(photo + (event.key === "ArrowLeft" ? -1 : 1));
+      if (onPhoto) tiles[photo].focus({ preventScroll: true });
+    });
+    area.addEventListener("touchstart", event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    area.addEventListener("touchcancel", () => { start = null; });
+    area.addEventListener("touchend", event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (event.cancelable) event.preventDefault();
+        showPhoto(photo + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: false });
+  }
+  showPhoto(0);
   [viewer,byId('gallery')].forEach(el=>['contextmenu','dragstart'].forEach(type=>el.addEventListener(type,e=>e.preventDefault())));
   function expandGuide(hash){
     const guide=byId(hash.slice(1));
@@ -508,11 +539,11 @@ const price=getPriceBreakdown();
     });
     document.querySelectorAll('main .section-heading-block, .service-card, .philosophy-card, .hours-location-grid, .booking-heading').forEach(el=>fade.observe(el));
   }
-  // Static mobile navigation menu
+  // The same menu serves the compact and wide layouts.
   const menuToggle = byId("menuToggle");
   const mainNavigation = byId("mainNavigation");
   const mobileMenuQuery = window.matchMedia("(max-width: 900px)");
-  const setMobileMenuState = (isOpen, returnFocus = false) => {
+  const setMenuState = (isOpen, returnFocus = false) => {
     if (!menuToggle || !mainNavigation) return;
     mainNavigation.classList.toggle("is-open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -520,21 +551,24 @@ const price=getPriceBreakdown();
     if (returnFocus) menuToggle.focus();
   };
   menuToggle?.addEventListener("click", () => {
-    setMobileMenuState(menuToggle.getAttribute("aria-expanded") !== "true");
+    setMenuState(menuToggle.getAttribute("aria-expanded") !== "true");
   });
   mainNavigation?.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => {
-      if (mobileMenuQuery.matches) setMobileMenuState(false);
+      setMenuState(false);
     });
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
-      setMobileMenuState(false, true);
+      setMenuState(false, true);
     }
   });
-  const resetMenuForViewport = () => {
-    if (!mobileMenuQuery.matches) setMobileMenuState(false);
-  };
+  for (const type of ["click", "focusin"]) {
+    document.addEventListener(type, event => {
+      if (!mainNavigation.contains(event.target)) setMenuState(false);
+    });
+  }
+  const resetMenuForViewport = () => setMenuState(false);
   if (typeof mobileMenuQuery.addEventListener === "function") {
     mobileMenuQuery.addEventListener("change", resetMenuForViewport);
   } else {
