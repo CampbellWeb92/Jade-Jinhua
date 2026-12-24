@@ -526,18 +526,31 @@ const price=getPriceBreakdown();
   }
   showPhoto(0);
   [viewer,byId('gallery')].forEach(el=>['contextmenu','dragstart'].forEach(type=>el.addEventListener(type,e=>e.preventDefault())));
-  function expandGuide(hash){
-    const guide=byId(hash.slice(1));
-    if(guide?.matches('details.guide-row'))guide.open=true;
+  // Open the relevant panel before following an anchor or jumping to a chosen rate.
+  const panel = byId("bookingPanel");
+  function revealSection(hash) {
+    const target = byId(hash.slice(1));
+    if (target?.matches("details.guide-row")) target.open = true;
+    if (hash === "#booking" || hash === "#bookingPanel" || panel.contains(target)) panel.open = true;
   }
-  document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>expandGuide(link.hash)));
-  window.addEventListener('hashchange',()=>expandGuide(location.hash));
-  expandGuide(location.hash);
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-book-service]")) panel.open = true;
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) revealSection(anchor.hash);
+  }, true);
+  window.addEventListener("hashchange", () => revealSection(location.hash));
+  revealSection(location.hash);
+
+  // The logo and menu share the hero image until the visitor scrolls.
+  const header = byId("site-navigation");
+  const updateHeader = () => header.classList.toggle("scrolled", window.scrollY > 36);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
   if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     const fade=new IntersectionObserver(entries=>{
       entries.filter(e=>e.isIntersecting).forEach(e=>{e.target.classList.add('arrived');fade.unobserve(e.target)});
     });
-    document.querySelectorAll('main .section-heading-block, .service-card, .philosophy-card, .hours-location-grid, .booking-heading').forEach(el=>fade.observe(el));
+    document.querySelectorAll('main .section-heading-block, .service-card, .philosophy-card, .booking-heading').forEach(el=>fade.observe(el));
   }
   // The same menu serves the compact and wide layouts.
   const menuToggle = byId("menuToggle");
@@ -546,6 +559,8 @@ const price=getPriceBreakdown();
   const setMenuState = (isOpen, returnFocus = false) => {
     if (!menuToggle || !mainNavigation) return;
     mainNavigation.classList.toggle("is-open", isOpen);
+    header.classList.toggle("with-menu", isOpen);
+    if (isOpen) updateCurrentLink();
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     if (returnFocus) menuToggle.focus();
@@ -574,24 +589,37 @@ const price=getPriceBreakdown();
   } else {
     mobileMenuQuery.addListener(resetMenuForViewport);
   }
-  // Highlight the section currently in view.
-  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const observedSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      navLinks.forEach((link) => {
-        const isCurrent = link.getAttribute("href") === `#${visible.target.id}`;
-        if (isCurrent) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    }, { rootMargin: "-35% 0px -55% 0px", threshold: [0.05, 0.2, 0.5] });
-    observedSections.forEach((section) => observer.observe(section));
+  // On wider screens the six primary links stay visible.
+  const setMenuTarget = () => {
+    menuToggle.setAttribute("aria-controls", mobileMenuQuery.matches ? "navigationLinks" : "moreLinks");
+  };
+  setMenuTarget();
+  mobileMenuQuery.addEventListener?.("change", setMenuTarget);
+  let pendingHighlight = false;
+  const queueHighlight = () => {
+    if (mobileMenuQuery.matches || pendingHighlight) return;
+    pendingHighlight = true;
+    requestAnimationFrame(() => {
+      updateCurrentLink();
+      pendingHighlight = false;
+    });
+  };
+  window.addEventListener("scroll", queueHighlight, {passive: true});
+  window.addEventListener("resize", queueHighlight, {passive: true});
+  window.addEventListener("load", queueHighlight);
+  // Mark the visible destination in the full menu or the compact drawer.
+  function updateCurrentLink() {
+    const links = [...mainNavigation.querySelectorAll('a[href^="#"]')];
+    const position = Math.min(window.innerHeight * .43, header.offsetHeight + 180);
+    const active = links.filter(link => {
+      const rect = byId(link.hash.slice(1))?.getBoundingClientRect();
+      return rect && rect.top <= position && rect.bottom >= position;
+    });
+    const current = active.find(link => link.hash === location.hash) || active[0];
+    for (const link of links) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
   }
   document.addEventListener("visibilitychange", () => {
     document.querySelectorAll(".sparkles span").forEach((sparkle) => {

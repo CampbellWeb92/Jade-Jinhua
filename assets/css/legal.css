@@ -4,26 +4,26 @@ body {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
-  background: radial-gradient(ellipse at 50% 0, #21152c, transparent 56%), #070707;
+  background: radial-gradient(ellipse 90% 460px at 12% 0, #bfa6e227, transparent), var(--black);
 }
 .legal-header {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 24px;
-  padding: max(26px, env(safe-area-inset-top)) 20px 0;
+  padding: max(38px, env(safe-area-inset-top)) 20px 0;
 }
 .legal-header img { display: block; width: clamp(76px, 8vw, 96px); height: auto; }
 .legal-main {
   flex: 1;
-  width: min(1010px, 100% - 2 * var(--gutter));
+  width: min(782px, 100% - 2 * var(--gutter));
   margin: 0 auto;
   padding-block: clamp(30px, 4vw, 58px) clamp(60px, 7vw, 100px);
   text-align: center;
 }
 .legal-heading { margin-bottom: clamp(34px, 4.25vw, 62px); }
-.legal-main h1 { font-size: clamp(2.55rem, 5.5vw, 4.7rem); }
-.legal-main h1 i { color: var(--gold); }
+.legal-main h1 { font-size: clamp(2.13rem, 5vw, 4rem); }
+.legal-main h1 i { color: var(--lilac); }
 .intro {
   max-width: 65ch;
   color: var(--muted);
@@ -31,22 +31,11 @@ body {
   line-height: 1.85;
   text-wrap: balance;
 }
-.legal-card {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr);
-  text-align: left;
-  border-bottom: 1px solid var(--line-soft);
-  overflow-wrap: anywhere;
-}
-.legal-card > * {
-  padding-block: clamp(24px, 3vw, 42px);
-  border-top: 1px solid var(--line-soft);
-}
+.legal-card { text-align: left; overflow-wrap: anywhere; }
 .legal-card h2 {
-  grid-column: 1;
-  padding-right: 13%;
-  color: var(--gold-bright);
-  font: 400 clamp(1.7rem, 2.5vw, 2.17rem)/1.15 var(--heading);
+  margin: 32px 0 12px;
+  color: var(--lavender);
+  font: 700 clamp(1.25rem, 2.15vw, 1.64rem)/1.22 var(--display);
   text-wrap: pretty;
 }
 .legal-card p { color: var(--muted); line-height: 1.95; font-size: .95rem; }
@@ -63,7 +52,7 @@ body {
   text-align: center;
   background: var(--black);
   border-top: 1px solid var(--line-soft);
-  color: var(--gold);
+  color: var(--lilac);
   font-size: .78rem;
   letter-spacing: .05em;
   padding: 32px 20px max(32px, env(safe-area-inset-bottom));
@@ -71,8 +60,12 @@ body {
 @media (max-width: 760px) {
   .intro { font-size: .9rem; }
   .legal-card { display: block; }
-  .legal-card h2 { padding: 25px 0 12px; }
-  .legal-card p { padding: 0 0 26px; border: 0; font-size: .9rem; }
+
+  .legal-card p { font-size: .9rem; }
   .legal-heading .eyebrow { letter-spacing: .15em; }
   .legal-heading .eyebrow::before, .legal-heading .eyebrow::after { width: 35px; }
 }
+
+.legal-heading .eyebrow { justify-content: center; }
+.legal-heading .eyebrow::before { display: none; }
+.legal-card { border-top: 1px solid var(--line); }
