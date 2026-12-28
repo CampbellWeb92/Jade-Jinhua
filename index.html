@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="en-ZA">
 
+<style>
+  /* Desktop section spacing */
+  .public-site {
+    --section-gap: 80px;
+  }
+
+  /* Mobile section spacing */
+  @media (max-width: 768px) {
+    .public-site {
+      --section-gap: 48px;
+    }
+  }
+</style>
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -95,7 +109,7 @@
         <img class="gate-logo" src="logo.webp" width="240" height="240" alt="">
         <span class="eyebrow">Adults Only</span>
         <h2 id="ageGateTitle">18+ <i>Verification</i></h2>
-        <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm
+        <p id="ageGateDescription">This website contains content intended for adults. Please confirm
           that you are 18 or older to continue.</p>
         <div class="modal-actions">
           <button class="btn btn-gold" id="ageGateEnter" type="button">I am 18 or older</button>
