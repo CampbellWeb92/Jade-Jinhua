@@ -14,7 +14,7 @@ body.modal-open, body.viewing-photo { overflow: hidden; }
 }
 .skip-link:focus { transform: translateY(0); }
 .section { position: relative; padding-block: var(--section-space); }
-#rates-and-services { scroll-margin-top: calc(-.58 * var(--section-space)); }
+#rates-and-services { scroll-margin-top: 0; }
 .card { position: relative; min-width: 0; isolation: isolate; transition: transform .24s, box-shadow .24s; }
 .announcement-bar {
   margin: 0;
@@ -887,7 +887,7 @@ body.modal-open, body.viewing-photo { overflow: hidden; }
 }
 .closing-message {
   color: var(--silver);
-  padding: 18px var(--gutter) clamp(48px,5.6vw,80px);
+  padding: 0 var(--gutter) var(--section-space);
   text-align: center;
   font-size: 1rem;
   line-height: 1.55;
@@ -941,7 +941,7 @@ footer p { font-size: .73rem; margin-top: 9px; letter-spacing: .07em; }
 /* Consistent rhythm without changing the existing composition or imagery. */
 .hero-actions { gap: 14px; flex-wrap: wrap; margin-top: clamp(30px, 3.2vw, 44px); }
 .hero p { line-height: 1.9; }
-.story { padding-block: clamp(30px, 4vw, 56px) 18px; }
+.story { padding-block: var(--section-space); }
 .philosophy-card p { line-height: 1.95; margin-top: 26px; }
 .services-grid, .visit-info { gap: clamp(24px, 3vw, 42px); }
 .service-content { padding-bottom: clamp(18px, 2.1vw, 28px); }
@@ -958,7 +958,7 @@ footer p { font-size: .73rem; margin-top: 9px; letter-spacing: .07em; }
 .closing-message { line-height: 1.75; }
 footer { padding-block: 34px max(30px, env(safe-area-inset-bottom)); }
 @media (max-width: 810px) {
-  .story { padding-top: 16px; }
+  .story { padding-top: var(--section-space); }
   .philosophy-card p { margin-top: 20px; line-height: 1.9; }
   .guide-row > summary { padding-block: 17px; }
 }

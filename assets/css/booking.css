@@ -879,9 +879,9 @@
 
 /* One invitation expands inline, leaving the booking steps and live schedule intact. */
 .booking-section {
-  padding-block: clamp(30px, 3.2vw, 44px) var(--section-space);
+  padding-block: var(--section-space);
   background: var(--black);
-  scroll-margin-top: -23px;
+  scroll-margin-top: 0;
 }
 .booking-panel > summary {
   cursor: pointer;
@@ -952,7 +952,7 @@
 }
 
 /* Refined booking controls; selection and availability states are unchanged. */
-.booking-section { padding-top: clamp(38px, 4.5vw, 62px); }
+.booking-section { padding-top: var(--section-space); }
 .booking-panel > summary { border-radius: 28px; padding-inline: 30px; letter-spacing: .025em; }
 .booking-panel[open] > summary { padding-inline: 12px; letter-spacing: .14em; }
 .booking-panel .booking-step-actions .btn { border-radius: 28px; }
