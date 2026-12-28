@@ -971,7 +971,35 @@ footer { padding-block: 34px max(30px, env(safe-area-inset-bottom)); }
   .book-direct { min-height: 44px; }
 }
 
+.guide-list {
+  gap: 25px;
+}
+.before-grid {
+  gap: 30px;
+}
+
 /* Gallery image protection; watermark is embedded in image pixels. */
 .photo-tile[hidden]{display:none!important}
 .photo-tile img,#photoFull{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 .watermark-viewer{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
+
+/* More space between Hero and Philosophy / Gallery */
+.story {
+  padding-top: 100px;
+}
+
+/* More space between Hours / Location and Closing Message */
+.visit-info {
+  padding-bottom: 100px;
+}
+
+/* Mobile spacing */
+@media (max-width: 768px) {
+  .story {
+    padding-top: 65px;
+  }
+
+  .visit-info {
+    padding-bottom: 65px;
+  }
+}
