@@ -138,6 +138,10 @@ a{color:inherit}
   padding-bottom:8px;
 }
 .hero-logo{
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+  -webkit-user-select:none;
+  user-select:none;
   width:min(335px,48vw);
   max-height:270px;
   object-fit:contain;

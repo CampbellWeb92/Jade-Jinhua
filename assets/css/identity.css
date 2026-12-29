@@ -72,6 +72,14 @@ body {
 img, svg { display: block; max-width: 100%; }
 /* The same reversible colour treatment applies to every copy of the original logo. */
 img[src="logo.webp"] { filter: var(--soft-logo); height: auto; }
+/* Keep the linked logo clickable without exposing the image to long presses. */
+.protected-logo, .protected-logo img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.protected-logo img, .gate-logo { pointer-events: none; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
