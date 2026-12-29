@@ -162,6 +162,17 @@ body.modal-open, body.viewing-photo { overflow: hidden; }
   .book-direct { padding-inline: 13px; }
 }
 
+/* Keep taps, long presses and drags off the decorative photos. */
+.hero-media, .hero-media img,
+.service-image, .service-image img,
+#ageGateModal .modal-box::before {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* The photo fills the hero, leaving room for the name over its quieter side. */
 .hero {
   position: relative;

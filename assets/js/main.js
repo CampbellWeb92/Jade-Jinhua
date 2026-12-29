@@ -3,6 +3,19 @@
   const WHATSAPP_NUMBER = "27604761188";
   const AGE_GATE_KEY = "jadeJinhuaAgeVerifiedSessionV4";
   const byId = (id) => document.getElementById(id);
+
+  // The age dialog uses the same background photo as the hero.
+  const preventPhotoSave = (event) => {
+    if (event.target.closest("a, button, input, textarea, select, .gate-logo")) return;
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && selection.containsNode(event.target, true)) return;
+    event.preventDefault();
+  };
+  document.querySelectorAll(".hero, .service-card, #ageGateModal .modal-box").forEach((area) => {
+    area.addEventListener("contextmenu", preventPhotoSave);
+    area.addEventListener("dragstart", preventPhotoSave);
+  });
+
   // Age gate
   const ageGate = byId("ageGateModal");
   const enterButton = byId("ageGateEnter");
